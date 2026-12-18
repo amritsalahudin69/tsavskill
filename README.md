@@ -2,17 +2,17 @@
 
 # TSA VSkills
 
-### Build browser-based 2D & 3D scenes with AI coding agents
+### Build modular scenes with AI coding agents
 
 **Main TSA production skill · Image-to-3D character workflow · Canonical character integration · Nine optional visual styles**
 
-[Install](#-quick-start--install-di-github-AI Agent-cli) · [Core workflows](#-workflow-utama-tsa-vskills) · [Skill catalog](#-skill-yang-tersedia) · [Visual styles](#-contoh-penggunaan-di-AI Agent-cli) · [Combine](#-kombinasi-skill) · [Troubleshooting](#-troubleshooting)
+[Install](#-quick-start--install-di-github-Copilot-cli) · [Core workflows](#-workflow-utama-tsa-vskills) · [Skill catalog](#-skill-yang-tersedia) · [Visual styles](#-contoh-penggunaan-di-Copilot-cli) · [Combine](#-kombinasi-skill) · [Troubleshooting](#-troubleshooting)
 
 </div>
 
 ---
 
-> **TSA VSkills bukan hanya paket sembilan gaya visual.** `vskills` adalah skill utama untuk mengarahkan pekerjaan produksi visual berbasis browser. `scene-production` menangani implementasi HTML/Three.js/Canvas 2D; sembilan `vid*` adalah gaya tampilan opsional. Subjek, karakter, cerita, kamera, dan aksi tetap mengikuti instruksi pengguna.
+> **TSA VSkills bukan hanya paket sembilan gaya visual.** `vskills` adalah skill utama untuk mengarahkan pekerjaan produksi visual lintas backend. `scene-production` menangani integrasi produksi universal; `scene-prodhtml` adalah backend HTML/Three.js/Canvas 2D bawaan; sembilan `vid*` adalah gaya tampilan opsional. Subjek, karakter, cerita, kamera, dan aksi tetap mengikuti instruksi pengguna.
 
 ## ✨ Highlights
 
@@ -24,7 +24,7 @@
 - **Evidence-based validation.** Pemeriksaan source dan Python bukan pengganti browser, animasi, dan visual acceptance.
 - **Examples included.** Fixture HTML di `tests/fixtures/` dapat dijadikan contoh dan pemeriksaan regresi.
 
-**Cakupan dan batas rilis:** `vskills` adalah pengarah utama yang mencakup permintaan karakter, integrasi sumber karakter, dan produksi scene; `scene-production` adalah child skill implementasi HTML/Three.js/Canvas 2D yang tersedia. Pembuatan karakter 3D dari gambar dan integrasinya dapat diminta melalui prompt di bawah, tetapi **belum tersedia sebagai child skill khusus atau workflow end-to-end yang terbukti pada paket publik**. `vskills` juga menguraikan jalur modular film, video breakdown, dan scene assembly pada tingkat perencanaan. Tidak ada jaminan kualitas otomatis, MP4 export, atau visual PASS tanpa pengujian.
+**Cakupan dan batas rilis:** `vskills` adalah pengarah utama yang mencakup permintaan karakter, integrasi sumber karakter, dan produksi scene; `scene-production` adalah capability universal dan `scene-prodhtml` adalah backend HTML yang tersedia. Pembuatan karakter 3D dari gambar dan integrasinya dapat diminta melalui prompt di bawah, tetapi **belum tersedia sebagai child skill khusus atau workflow end-to-end yang terbukti pada paket publik**. `vskills` juga menguraikan jalur modular film, video breakdown, dan scene assembly pada tingkat perencanaan. Tidak ada jaminan kualitas otomatis, MP4 export, atau visual PASS tanpa pengujian.
 
 ## 🔗 Official repository
 
@@ -33,29 +33,31 @@
 - **SSH clone:** `git@github.com:amritsalahudin69/tsavskill.git`
 - **GitHub CLI:** `gh repo clone amritsalahudin69/tsavskill`
 
-## 🚀 Quick start — install di GitHub AI Agent CLI
+## 🚀 Quick start — install di GitHub Copilot CLI
 
-**Persyaratan:** GitHub AI Agent CLI yang sudah terpasang dan login, Git, serta folder proyek tempat kamu ingin menggunakan skills. Untuk menjalankan preview dibutuhkan browser; Python 3 digunakan untuk validator yang disertakan.
+**Untuk kandidat RC ini, gunakan ZIP lokal dan [INSTALL.md](INSTALL.md).** Contoh clone di bawah hanya untuk distribusi yang sudah dipublikasikan; remote main belum tentu memuat kandidat ini.
+
+**Persyaratan:** GitHub Copilot CLI yang sudah terpasang dan login, Git, serta folder proyek tempat kamu ingin menggunakan skills. Untuk menjalankan preview dibutuhkan browser; Python 3 digunakan untuk validator yang disertakan.
 
 ### Opsi A — install menggunakan prompt agent + link GitHub
 
-1. Buka terminal di **root proyek tujuan**, lalu jalankan `AI Agent` untuk masuk ke GitHub AI Agent CLI.
-2. Tempel instruksi berikut **sebagai pesan biasa di sesi AI Agent CLI** (bukan perintah shell):
+1. Buka terminal di **root proyek tujuan**, lalu jalankan `copilot` untuk masuk ke GitHub Copilot CLI.
+2. Tempel instruksi berikut **sebagai pesan biasa di sesi Copilot CLI** (bukan perintah shell):
 
 ```text
 Install TSA VSkills from this GitHub repository:
 https://github.com/amritsalahudin69/tsavskill
 
 Read the repository's README and inspect its .github/skills/ directories.
-Install the complete vskills, scene-production, and nine vid* skills into
+Install the complete vskills, scene-production, scene-prodhtml, and nine vid* skills into
 .github/skills/ in my CURRENT project, preserving each skill's nested
 references and scripts. Do not alter unrelated existing skills or files.
 If a target skill already exists, show the conflict before overwriting.
 Do not install the project's test fixtures as skills.
 
 After copying, reload skills with /skills reload if supported, then verify
-with /skills list (or AI Agent skill list from the terminal). Check all 11
-names: vskills, scene-production, vidmindi, vidps2, vidpixel, vidcomic,
+with /skills list (or copilot skill list from the terminal). Check all 12
+names: vskills, scene-production, scene-prodhtml, vidmindi, vidps2, vidpixel, vidcomic,
 vidbrick, vidclay, vidpaper, vidlowpoly, vidriso.
 
 Report the actual files installed, exact destination, detected skills,
@@ -102,7 +104,7 @@ Jika ingin memasang skill ke proyek lain, salin folder `.github/skills/` dari ha
 
 ### Verifikasi setelah install
 
-**Di dalam AI Agent CLI:** 
+**Di dalam Copilot CLI:**
 
 ```text
 /skills reload
@@ -115,12 +117,12 @@ Jika ingin memasang skill ke proyek lain, salin folder `.github/skills/` dari ha
 **Di terminal biasa, di root proyek yang sama:**
 
 ```bash
-AI Agent skill list
+copilot skill list
 ```
 
-Harus terdeteksi **11 skill project**: `vskills`, `scene-production`, dan sembilan gaya di bawah ini. Jika kurang, cek folder kerja, path `.github/skills/<name>/SKILL.md`, dan apakah file referensi di `scene-production/` ikut tersalin.
+Harus terdeteksi **12 skill project**: `vskills`, `scene-production`, `scene-prodhtml`, dan sembilan gaya di bawah ini. Jika kurang, cek folder kerja, path `.github/skills/<name>/SKILL.md`, dan apakah file referensi di `scene-production/` ikut tersalin.
 
-> `/skills` membuka pengelolaan skill di AI Agent CLI; `/skills list` menampilkan daftar. Perintah dan pengalaman UI bisa berbeda menurut versi CLI. Tidak ada kebutuhan untuk mendaftarkan alias shell `/vidlowpoly` secara terpisah.
+> `/skills` membuka pengelolaan skill di Copilot CLI; `/skills list` menampilkan daftar. Perintah dan pengalaman UI bisa berbeda menurut versi CLI. Tidak ada kebutuhan untuk mendaftarkan alias shell `/vidlowpoly` secara terpisah.
 
 ## 🧩 Skill yang tersedia
 
@@ -129,7 +131,8 @@ Harus terdeteksi **11 skill project**: `vskills`, `scene-production`, dan sembil
 | Skill | Peran | Contoh tugas |
 |---|---|---|
 | **`vskills`** | **Skill utama TSA**: routing kebutuhan karakter-dari-gambar, source canonical, scene, dan opsi style | Arahkan gambar → HTML karakter → scene animasi |
-| **`scene-production`** | Membuat scene HTML yang berjalan dengan Three.js atau Canvas 2D; memandu implementasi dan validasi | Animasi truk RC melewati jalan berbatu |
+| **`scene-production`** | Integrasi scene universal dan pemilihan backend; HTML default melalui `scene-prodhtml` | Animasi truk RC melewati jalan berbatu |
+| **`scene-prodhtml`** | Backend HTML, Three.js dan Canvas 2D | Implementasi scene browser |
 
 ### Nine optional visual styles
 
@@ -155,7 +158,7 @@ Harus terdeteksi **11 skill project**: `vskills`, `scene-production`, dan sembil
 
 **Input:** simpan gambar referensi di proyek, misalnya `assets/characters/hero.png`. Gambar menetapkan identitas visual; satu gambar saja tidak membuktikan desain sisi belakang atau topologi tersembunyi.
 
-**Prompt di dalam AI Agent CLI** (ubah path gambar sesuai proyek):
+**Prompt di dalam Copilot CLI** (ubah path gambar sesuai proyek):
 
 ```text
 Use the /vskills skill as the main TSA production guide.
@@ -251,7 +254,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Buka `http://localhost:8765/characters/hero.html` untuk inspeksi karakter atau `http://localhost:8765/scenes/hero-garden.html` untuk scene. Gunakan Console browser untuk memastikan modul dan aset termuat. Jika output merupakan scene animasi Three.js yang memenuhi kontrak validator, periksa pula:
 
 ```bash
-python3 .github/skills/scene-production/scripts/validate_scene.py \
+python3 .github/skills/scene-prodhtml/scripts/validate_scene.py \
   --renderer threejs scenes/hero-garden.html
 ```
 
@@ -259,9 +262,9 @@ python3 .github/skills/scene-production/scripts/validate_scene.py \
 
 ---
 
-## 💬 Contoh penggunaan di AI Agent CLI
+## 💬 Contoh penggunaan di Copilot CLI
 
-Setelah skill terdeteksi, ketik **prompt berikut di sesi AI Agent CLI**. Bentuk `Use the /skill-name skill ...` merujuk skill bernama itu; ini **bukan** perintah shell dan tidak menjamin setiap versi host menyediakan slash command mandiri untuk tiap skill.
+Setelah skill terdeteksi, ketik **prompt berikut di sesi Copilot CLI**. Bentuk `Use the /skill-name skill ...` merujuk skill bernama itu; ini **bukan** perintah shell dan tidak menjamin setiap versi host menyediakan slash command mandiri untuk tiap skill.
 
 ### 3D compiler
 
@@ -447,11 +450,11 @@ Dari root proyek yang sudah memasang `scene-production`:
 
 ```bash
 # For a Three.js HTML scene
-python3 .github/skills/scene-production/scripts/validate_scene.py \
+python3 .github/skills/scene-prodhtml/scripts/validate_scene.py \
   --renderer threejs path/to/scene.html
 
 # For a Canvas 2D HTML scene
-python3 .github/skills/scene-production/scripts/validate_scene.py \
+python3 .github/skills/scene-prodhtml/scripts/validate_scene.py \
   --renderer canvas2d path/to/scene.html
 
 # Preview with a local server, from the directory containing your output
@@ -460,15 +463,22 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Buka `http://localhost:8765/` dan arahkan ke file HTML yang dibuat. Uji **awal, tengah, dan akhir** animasi; periksa Console browser untuk kesalahan JavaScript, asset atau modul. HTTP `200` dan Python `PASS` **tidak membuktikan** bahwa scene berhasil dirender atau animasinya bagus. File statis tanpa animation loop juga mungkin tidak memenuhi validator yang memang ditujukan untuk scene bergerak.
 
+## Modular routing (v2.0.0 stable)
+
+Explicit engine > compatible existing project binding > default `scene-prodhtml`. Existing `/scene-production` HTML prompts still route to the original workflows. Explicit MP4 or external visual engines require verified capability; never substitute HTML. External `/execution`, `/buildcharacter` and VIDSOFT are not bundled or runtime-verified. Legacy HTML reference and validator paths are retained for backward compatibility; new work uses `scene-prodhtml`. The existing Modular Film duration policy is unchanged.
+
 ## 📁 Struktur repository
 
 ```text
 .github/skills/
 ├── vskills/SKILL.md                 # Main TSA orchestration skill
-├── scene-production/
+├── scene-production/              # Universal contract + legacy paths
 │   ├── SKILL.md
-│   ├── references/                 # Three.js & Canvas 2D workflows
-│   └── scripts/validate_scene.py   # Structural validator
+│   └── references/engine-integration.md
+├── scene-prodhtml/                 # Canonical HTML backend
+│   ├── SKILL.md
+│   ├── references/
+│   └── scripts/validate_scene.py
 ├── vidmindi/SKILL.md
 ├── vidps2/SKILL.md
 ├── vidpixel/SKILL.md
@@ -490,7 +500,7 @@ Fixture bukan input wajib. Saat memasang skills ke proyek lain, cukup salin `.gi
 | Masalah | Langkah yang perlu dicek |
 |---|---|
 | Tidak muncul di `/skills list` | Jalankan `/skills reload`, pastikan CLI berjalan dari root proyek yang benar dan file berada di `.github/skills/<name>/SKILL.md`. |
-| Hanya 9 skills muncul | Periksa apakah `vskills` dan `scene-production` ikut dipasang; total paket adalah **11 project skills**. |
+| Hanya 9 skills muncul | Periksa apakah `vskills`, `scene-production` dan `scene-prodhtml` ikut dipasang; total paket adalah **12 project skills**. |
 | `/vidlowpoly` tidak dikenali sebagai perintah | Gunakan prompt `Use the /vidlowpoly skill ...`; jangan menganggap alias sebagai shell command. |
 | Agent tidak mengikuti style | Sebutkan nama skill secara eksplisit dan pastikan `SKILL.md` tersedia serta skill aktif. |
 | Browser blank / WebGL gagal | Periksa Console, jalankan local HTTP server, verifikasi import Three.js, path asset dan modul. |
@@ -498,16 +508,21 @@ Fixture bukan input wajib. Saat memasang skills ke proyek lain, cukup salin `.gi
 | Output hanya deskripsi, bukan HTML | Minta agent membuat file HTML nyata dan melaporkan path yang terverifikasi; jangan terima klaim file dibuat tanpa bukti. |
 | Instalasi menimpa skill lain | Review konflik; jangan menjalankan overwrite otomatis terhadap proyek pengguna. |
 
-## 📚 Referensi resmi GitHub AI Agent CLI
+## 📚 Referensi resmi GitHub Copilot CLI
 
-- [Adding agent skills for GitHub AI Agent CLI](https://docs.github.com/en/AI Agent/how-tos/AI Agent-cli/customize-AI Agent/add-skills)
-- [GitHub AI Agent CLI commands (`/skills`)](https://docs.github.com/en/AI Agent/reference/AI Agent-cli-reference/cli-command-reference)
+- [Adding agent skills for GitHub Copilot CLI](https://docs.github.com/en/copilot)
+- [GitHub Copilot CLI commands (`/skills`)](https://docs.github.com/en/copilot)
 - [GitHub CLI `gh skill install` (preview)](https://cli.github.com/manual/gh_skill_install)
+
+## Installation and qualification
+
+This repository contains the canonical v2.0.0 stable package. See [installation](INSTALL.md), [release manifest](RELEASE_MANIFEST.json), and [migration record](MIGRATION.md). Skill discovery is host-specific; verify it in the target agent environment.
 
 ## 📌 Project status and release notes
 
 - **Main skill:** `vskills` — instruction-based production guidance and capability selection.
-- **Operational child:** `scene-production` — HTML scene implementation using Three.js / Canvas 2D.
+- **Operational child:** `scene-production` — universal scene implementation guidance.
+- **Default backend:** `scene-prodhtml` — HTML / Three.js / Canvas 2D.
 - **Visual children:** nine optional styles, accepted on their development fixtures. New scenes still require validation.
 - **Not packaged as separately verified standalone capabilities:** automatic image-to-3D character generation, video source breakdown, full multi-scene film assembly, MP4 encoding/export, or automated visual approval. The character workflows above are guided production requests and must be individually validated.
 - **License:** no license was present in the supplied snapshot. Repository ownership and reuse permissions should be clarified before an open-source release.
@@ -518,6 +533,6 @@ Fixture bukan input wajib. Saat memasang skills ke proyek lain, cukup salin `.gi
 
 **TSA VSkills — your scene, your characters, your direction.**
 
-*Pick a production operation. Add a visual style if you want one. Verify the result in the browser.*
+*Pick a production operation. Add a visual style if you want one. Verify the result in the selected runtime.*
 
 </div>

@@ -1,0 +1,13 @@
+# Engine integration — candidate v1
+
+Separate production authority, visual engine, runtime backend, style and delivery. Route explicit user choice > existing compatible project binding > HTML default. Do not silently switch any explicit engine or output. Hybrid bindings require demonstrated interoperability; do not force a single engine to own every role.
+
+Record per job: active spec revision, engine name/version/source, role(s), actual entry point, required capabilities, evidence status, dependencies, constraints, requested output and owner of timeline/camera/lifecycle. Declare capability as available with evidence, unverified, unsupported or delegated (name actual provider). Unverified required capability needs a targeted proof before acceptance. Missing required engine or incompatible delivery is BLOCKED. This is an instruction contract, not a runnable engine registry.
+
+For environment/character integration agree coordinate basis, units, camera projection, ground query semantics (bounds, point, normal, walkability, invalid result), depth/occlusion, lighting and time. Reuse actual project interfaces; no invented TSAEnvironment compatibility. Verify boundary paths, actor footprint, load/seek/reset and manual camera controls as required. Preserve canonical geometry and rig. Do not duplicate animation loops or camera controllers.
+
+External engine example (VIDSOFT; not bundled or validated): delegate visual environment and optics only where demonstrated; no mandatory HTML, raster or fixed layout. Missing ENV set is a generation request if supported, not permission to invent a replacement. MP4 requires actual frame production, encoding and decode/temporal checks; HTML may be intermediate only. `/execution` and `/buildcharacter` are independent external domains; use adopted contracts and actual implementations only, never treat draft contracts as executable or override user requirements. No external skill is bundled or registered here.
+
+Routing details: evaluate required capabilities for each bound role, including output delivery. If an existing binding is incompatible, report the conflict and obtain an explicit replacement decision; default HTML is only for unbound roles when suitable. Explicitly selected but unavailable engines must block. An external style request alone does not bind a runtime backend. A hybrid binding is allowed only with verified shared interfaces; unresolved interoperability blocks execution. Do not claim support based solely on a skill name or manifest.
+
+Default HTML: load `../../scene-prodhtml/SKILL.md`; preserve existing Three.js or Canvas 2D selection and tested dependency versions. Existing visual styles remain optional. No automatic video export is provided by this backend.

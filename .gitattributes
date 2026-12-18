@@ -1,0 +1,11 @@
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/README.md text eol=lf
+/INSTALL.md text eol=lf
+/CHANGELOG.md text eol=lf
+/MIGRATION.md text eol=lf
+/RELEASE_MANIFEST.json text eol=lf
+/tsavskill_release_validation.json text eol=lf
+/tests/check_release.py text eol=lf
+/.github/skills/** text eol=lf
+/tests/fixtures/** text eol=lf
