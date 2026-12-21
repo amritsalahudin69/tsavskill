@@ -2,119 +2,68 @@
 
 # TSAVSkill
 
-### Modular visual-scene production guidance for AI coding agents
+### Renderer-independent scene production for AI coding agents
 
-Build user-defined scenes with a clear separation between production workflow, renderer, optional visual style, and external engine.
+**Turn an approved story or scene brief into an executable scene with the right implementation workflow.**
 
-[Quick start](#quick-start) · [Visual gallery](#nine-visual-styles) · [Architecture](#modular-architecture) · [Installation](#installation) · [Validation](#validation-and-limitations)
+Bring your own visual direction, character sources, assets and engine — or use the bundled HTML implementation guidance.
+
+[Scene Production](#scene-production) · [Quick start](#quick-start) · [Architecture](#modular-architecture) · [Installation](#installation) · [Style references](#optional-visual-style-showcase) · [Validation](#validation-and-limitations)
 
 ![Release](https://img.shields.io/badge/release-2.0.0-blue)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 ![Skills](https://img.shields.io/badge/canonical%20skills-12-6f42c1)
-![Visual styles](https://img.shields.io/badge/visual%20styles-9-ff8c42)
+![Architecture](https://img.shields.io/badge/architecture-renderer--independent-ff8c42)
 
 </div>
 
 ---
 
-## Visual showcase
+## Scene Production
 
-The short reel below is a slideshow made from real browser screenshots of the repository's existing HTML fixtures. It does not create or replace a scene.
+**[scene-production](.github/skills/scene-production/SKILL.md) is the central scene implementation capability of TSAVSkill.** It guides an AI coding agent from an approved scene brief or Story Bible to an actual deliverable through an appropriate implementation backend. It is not tied to a visual style, HTML, Three.js, a fixed canvas size, or a single rendering engine.
 
-<p align="center">
-  <img src="docs/media/nine-styles-showcase.gif" alt="Nine-frame slideshow of the nine existing TSAVSkill visual-style fixtures" width="720">
-</p>
+Its production workflow covers:
 
-The gallery contains one canonical style fixture per style. Screenshots were captured from pages served over local HTTP in Chrome on 2026-12-21. They are illustrative snapshots, not a production acceptance result.
+- **Source authority** — preserve the approved Story Bible, breakdown, cast, cues, canonical assets and explicit requirements.
+- **Scene implementation** — map subjects, environment, actions, spatial relationships, cameras and cues into the selected runtime; request environment generation when needed and supported.
+- **Engine selection** — use an explicit compatible engine first, then a compatible existing binding, then a suitable default backend for unbound roles.
+- **Continuity and motion** — preserve camera ownership and controls, authoritative timing, character geometry and rig, spatial contact, subtitle/audio synchronization and animation lifecycle as applicable.
+- **Validation and delivery** — review code, run available runtime checks, inspect actual visual and temporal output, and deliver the requested format with evidence and limitations.
 
-## Nine visual styles
+A scene does not require any of the nine visual-style skills. It can follow the user's own artistic direction, an existing project's design, or a compatible external visual engine.
 
-Each style is optional presentation guidance. It does not select a scene, change the user's story, or provide a renderer or export engine.
+### What is TSAVSkill?
 
-<table>
-  <tr>
-    <td align="center"><a href="tests/fixtures/vidmindi-lunar-outpost/index.html"><img src="docs/media/vidmindi-lunar-outpost.png" alt="Miniature Diorama: lunar outpost" width="280"></a><br><b>Miniature Diorama</b><br><code>vidmindi</code></td>
-    <td align="center"><a href="tests/fixtures/vidps2-retro-garage/index.html"><img src="docs/media/vidps2-retro-garage.png" alt="Retro PS2: garage scene" width="280"></a><br><b>Retro PS2</b><br><code>vidps2</code></td>
-    <td align="center"><a href="tests/fixtures/vidpixel-river-crossing/index.html"><img src="docs/media/vidpixel-river-crossing.png" alt="Pixel Art: boat crossing a river" width="280"></a><br><b>Pixel Art</b><br><code>vidpixel</code></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="tests/fixtures/vidcomic-city-delivery/index.html"><img src="docs/media/vidcomic-city-delivery.png" alt="Comic Book: city delivery" width="280"></a><br><b>Comic Book</b><br><code>vidcomic</code></td>
-    <td align="center"><a href="tests/fixtures/vidbrick-construction-yard/index.html"><img src="docs/media/vidbrick-construction-yard.png" alt="Toy Brick: construction yard" width="280"></a><br><b>Toy Brick</b><br><code>vidbrick</code></td>
-    <td align="center"><a href="tests/fixtures/vidclay-garden-delivery/index.html"><img src="docs/media/vidclay-garden-delivery.png" alt="Claymation: garden delivery" width="280"></a><br><b>Claymation</b><br><code>vidclay</code></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="tests/fixtures/vidpaper-forest-crossing/index.html"><img src="docs/media/vidpaper-forest-crossing.png" alt="Paper Cutout: forest crossing" width="280"></a><br><b>Paper Cutout</b><br><code>vidpaper</code></td>
-    <td align="center"><a href="tests/fixtures/vidlowpoly-mountain-cablecar/index.html"><img src="docs/media/vidlowpoly-mountain-cablecar.png" alt="Low-Poly 3D: mountain cable car" width="280"></a><br><b>Low-Poly 3D</b><br><code>vidlowpoly</code></td>
-    <td align="center"><a href="tests/fixtures/vidriso-lighthouse-signal/index.html"><img src="docs/media/vidriso-lighthouse-signal.png" alt="Risograph: lighthouse signal" width="280"></a><br><b>Risograph</b><br><code>vidriso</code></td>
-  </tr>
-</table>
+TSAVSkill Modular v2.0.0 Stable contains 12 portable agent-skill instruction packages organized around scene production. The roles are deliberately distinct:
 
-### Complete visual-fixture inventory
-
-All 12 canonical fixture pages are retained under `tests/fixtures/`:
-
-| Fixture | Style / role |
+| Layer | Role |
 |---|---|
-| [`vidmindi-lunar-outpost`](tests/fixtures/vidmindi-lunar-outpost/index.html) | Miniature Diorama — gallery capture |
-| [`vidmindi-miniature-railway`](tests/fixtures/vidmindi-miniature-railway/index.html) | Additional Miniature Diorama fixture |
-| [`vidps2-retro-garage`](tests/fixtures/vidps2-retro-garage/index.html) | Retro PS2 — gallery capture |
-| [`vidpixel-river-crossing`](tests/fixtures/vidpixel-river-crossing/index.html) | Pixel Art — gallery capture |
-| [`vidcomic-city-delivery`](tests/fixtures/vidcomic-city-delivery/index.html) | Comic Book — gallery capture |
-| [`vidbrick-construction-yard`](tests/fixtures/vidbrick-construction-yard/index.html) | Toy Brick — gallery capture |
-| [`vidclay-garden-delivery`](tests/fixtures/vidclay-garden-delivery/index.html) | Claymation — gallery capture |
-| [`vidpaper-forest-crossing`](tests/fixtures/vidpaper-forest-crossing/index.html) | Paper Cutout — gallery capture |
-| [`vidlowpoly-mountain-cablecar`](tests/fixtures/vidlowpoly-mountain-cablecar/index.html) | Low-Poly 3D — gallery capture |
-| [`vidriso-lighthouse-signal`](tests/fixtures/vidriso-lighthouse-signal/index.html) | Risograph — gallery capture |
-| [`cross-style-mountain-bridge / miniature-diorama`](tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html) | Cross-style fixture |
-| [`cross-style-mountain-bridge / retro-ps2`](tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html) | Cross-style fixture |
+| [vskills](.github/skills/vskills/SKILL.md) | Parent orchestration guidance: choose production mode, operation and optional style. |
+| **[scene-production](.github/skills/scene-production/SKILL.md)** | Central scene implementation workflow, renderer-independent runtime integration and delivery validation. |
+| [scene-prodhtml](.github/skills/scene-prodhtml/SKILL.md) | Bundled reference implementation workflow and default backend guidance for suitable browser scenes (Three.js or Canvas 2D). It works without a style skill. |
+| External engine | Explicitly selected or existing compatible implementation, verified against the required capabilities. |
+| Nine visual-style references | Optional presentation instructions; not mandatory dependencies or engines. |
 
-The two cross-style pages and the extra railway page are included in the repository's fixture checks; the gallery screenshots represent the nine primary style examples.
-
-## What is TSAVSkill?
-
-TSAVSkill Modular v2.0.0 Stable is a GitHub repository of **12 portable agent-skill instruction packages** for visual scene work:
-
-- **`vskills`** is the production-guidance entry point for choosing the needed operation and optional style.
-- **`scene-production`** describes renderer-independent scene implementation and engine routing.
-- **`scene-prodhtml`** is the bundled browser implementation backend for Three.js and Canvas 2D.
-- **Nine `vid*` skills** describe optional visual treatments.
-
-The package is modular guidance, not a scene generator or universal renderer. The user's scene brief remains the source of truth. Fixtures are reference examples and static regression inputs, not templates that replace user requirements.
+These are agent instructions and contracts, not an automatic scene generator, executable engine registry or universal renderer. The user's approved scene is the source of truth.
 
 ## Modular architecture
 
-```mermaid
-flowchart LR
-    U[User scene brief] --> V[vskills<br/>production guidance]
-    V --> O[scene-production<br/>operation capability]
-    O --> R[Engine routing contract]
-    R -->|unbound and compatible| H[scene-prodhtml<br/>Three.js or Canvas 2D]
-    R -->|explicit or existing binding| X[External engine<br/>verify capability and delivery]
-    S[Nine optional visual-style skills] -. compatible presentation only .-> O
-    F[12 canonical HTML fixtures] --> Q[Static structural checks]
-    H --> Q
-```
+~~~mermaid
+flowchart TD
+    U[Approved Story Bible / Scene Brief] --> P[scene-production]
+    V[vskills: parent guidance] -. selects operation .-> P
+    S[Optional style references] -. presentation only .-> P
+    P --> R{Engine routing}
+    R -->|Explicit compatible choice or existing binding| X[External visual engine]
+    R -->|Suitable unbound browser work| H[scene-prodhtml]
+    X --> I[Native scene implementation]
+    H --> I
+    I --> Q[Source / Build / Runtime / Visual / Motion / Delivery]
+    Q --> D[Requested scene artifact + evidence]
+~~~
 
-Engine selection follows **explicit user choice → compatible existing project binding → HTML backend when suitable and unbound**. A style does not select an engine. An unavailable explicit engine or incompatible output requirement is a blocker, not permission to silently fall back.
-
-## Skill responsibilities
-
-| Skill | Responsibility |
-|---|---|
-| `vskills` | Main guidance for production mode, operation capability, style selection, and source authority |
-| `scene-production` | Renderer-independent implementation workflow and engine-routing contract |
-| `scene-prodhtml` | HTML backend guidance for Three.js and Canvas 2D scenes |
-| `vidmindi` | Miniature Diorama presentation |
-| `vidps2` | Retro PS2-inspired 3D presentation |
-| `vidpixel` | Crisp, grid-based Pixel Art presentation |
-| `vidcomic` | Inked Comic Book presentation |
-| `vidbrick` | Modular Toy Brick construction |
-| `vidclay` | Handmade Claymation presentation |
-| `vidpaper` | Layered Paper Cutout presentation |
-| `vidlowpoly` | Faceted Low-Poly 3D presentation |
-| `vidriso` | Layered Risograph print presentation |
-
-The nine style skills are presentation guidance only. Prompt aliases such as `Use the vidpixel skill` are not verified native slash commands.
+Engine selection follows **explicit user choice → compatible existing project binding → suitable HTML default for unbound roles**. An incompatible or unavailable required engine is a blocker, not permission to silently switch engines. A visual style never binds a renderer by itself.
 
 ## Installation
 
@@ -194,20 +143,37 @@ Confirm all 12 names listed above. `/skills` support and automatic project-skill
 4. Name `scene-production` for implementation; add zero or one compatible style skill only when wanted.
 5. Run the resulting artifact and report source, runtime, visual, motion, and delivery evidence separately.
 
-Example prompt:
+Example prompt — no predefined style or renderer needs to be specified:
 
 ```text
-Use vskills for production guidance and scene-production to implement this
-user-defined scene as a standalone HTML animation:
-a small delivery truck crosses a wooden bridge in a mountain village.
-Use a 12-second duration and a slow tracking camera. Apply vidmindi as the
-single optional visual style. Preserve this scene brief; do not substitute
-fixture content. Report what you actually tested.
+Use scene-production from the project-local TSAVSkill.
+Read STORY_BIBLE.md and the approved production inputs.
+
+Implement the specified scene, preserving the characters, environment,
+actions, camera controls, timeline and output requirements.
+Select a compatible runtime from the actual project and skill contracts.
+Build the necessary environment if the selected engine supports it.
+Follow the visual direction in the Story Bible; no preset style is required.
+
+Review source code and deliver the actual requested artifact.
+Report Source, Build, Runtime, Visual, Motion and Delivery independently.
+Do not modify canonical skill sources.
 ```
 
 ## Example production prompts
 
-### A user-defined browser scene
+### A browser scene without a predefined style
+
+```text
+Use scene-production with the bundled scene-prodhtml backend.
+Build a small mountain village with a moving vehicle, wind-driven trees
+and a flowing river. Follow my own visual direction.
+Deliver a 15-second browser scene with interactive camera controls,
+play, pause, seek and reset. No vid* style is required.
+Report actual runtime, visual and motion evidence.
+```
+
+### A user-defined browser scene with an optional style
 
 ```text
 Use scene-production and vidpixel.
@@ -245,6 +211,78 @@ Use the skill names in prompts unless the host documents and verifies a native a
 **VIDSOFT is external and is not included or validated by this repository.** Its name or skill instructions are not proof that its runtime, assets, interoperability, or MP4 delivery are available. When VIDSOFT is explicitly requested, verify the actual implementation and required output in that environment. If the required engine or delivery is unavailable, report the blocker; do not silently substitute HTML or claim a validated external render.
 
 The same evidence boundary applies to other external production domains such as `/execution` and `/buildcharacter`; they are not bundled in this package. Read the [engine-integration contract](.github/skills/scene-production/references/engine-integration.md) before making a hybrid binding.
+
+## Skill reference
+
+| Skill | Responsibility |
+|---|---|
+| **`scene-production`** | Central production implementation workflow and engine-routing contract |
+| `vskills` | Parent guidance for production mode, operation capability, style selection, and source authority |
+| `scene-prodhtml` | HTML backend guidance for Three.js and Canvas 2D scenes |
+| `vidmindi` | Miniature Diorama presentation |
+| `vidps2` | Retro PS2-inspired 3D presentation |
+| `vidpixel` | Crisp, grid-based Pixel Art presentation |
+| `vidcomic` | Inked Comic Book presentation |
+| `vidbrick` | Modular Toy Brick construction |
+| `vidclay` | Handmade Claymation presentation |
+| `vidpaper` | Layered Paper Cutout presentation |
+| `vidlowpoly` | Faceted Low-Poly 3D presentation |
+| `vidriso` | Layered Risograph print presentation |
+
+The nine style skills are presentation guidance only. Prompt aliases such as `Use the vidpixel skill` are not verified native slash commands.
+
+## Optional visual-style showcase
+
+The optional style-reference reel below is a slideshow made from real browser screenshots of the repository's existing HTML fixtures. It does not create or replace a scene.
+
+<p align="center">
+  <img src="docs/media/nine-styles-showcase.gif" alt="Nine-frame slideshow of the nine existing TSAVSkill visual-style fixtures" width="720">
+</p>
+
+The gallery contains one canonical style fixture per style. Screenshots were captured from pages served over local HTTP in Chrome on 2026-12-21. They are illustrative snapshots, not a production acceptance result.
+
+### Nine visual styles
+
+Each style is optional presentation guidance. It does not select a scene, change the user's story, or provide a renderer or export engine.
+
+<table>
+  <tr>
+    <td align="center"><a href="tests/fixtures/vidmindi-lunar-outpost/index.html"><img src="docs/media/vidmindi-lunar-outpost.png" alt="Miniature Diorama: lunar outpost" width="280"></a><br><b>Miniature Diorama</b><br><code>vidmindi</code></td>
+    <td align="center"><a href="tests/fixtures/vidps2-retro-garage/index.html"><img src="docs/media/vidps2-retro-garage.png" alt="Retro PS2: garage scene" width="280"></a><br><b>Retro PS2</b><br><code>vidps2</code></td>
+    <td align="center"><a href="tests/fixtures/vidpixel-river-crossing/index.html"><img src="docs/media/vidpixel-river-crossing.png" alt="Pixel Art: boat crossing a river" width="280"></a><br><b>Pixel Art</b><br><code>vidpixel</code></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="tests/fixtures/vidcomic-city-delivery/index.html"><img src="docs/media/vidcomic-city-delivery.png" alt="Comic Book: city delivery" width="280"></a><br><b>Comic Book</b><br><code>vidcomic</code></td>
+    <td align="center"><a href="tests/fixtures/vidbrick-construction-yard/index.html"><img src="docs/media/vidbrick-construction-yard.png" alt="Toy Brick: construction yard" width="280"></a><br><b>Toy Brick</b><br><code>vidbrick</code></td>
+    <td align="center"><a href="tests/fixtures/vidclay-garden-delivery/index.html"><img src="docs/media/vidclay-garden-delivery.png" alt="Claymation: garden delivery" width="280"></a><br><b>Claymation</b><br><code>vidclay</code></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="tests/fixtures/vidpaper-forest-crossing/index.html"><img src="docs/media/vidpaper-forest-crossing.png" alt="Paper Cutout: forest crossing" width="280"></a><br><b>Paper Cutout</b><br><code>vidpaper</code></td>
+    <td align="center"><a href="tests/fixtures/vidlowpoly-mountain-cablecar/index.html"><img src="docs/media/vidlowpoly-mountain-cablecar.png" alt="Low-Poly 3D: mountain cable car" width="280"></a><br><b>Low-Poly 3D</b><br><code>vidlowpoly</code></td>
+    <td align="center"><a href="tests/fixtures/vidriso-lighthouse-signal/index.html"><img src="docs/media/vidriso-lighthouse-signal.png" alt="Risograph: lighthouse signal" width="280"></a><br><b>Risograph</b><br><code>vidriso</code></td>
+  </tr>
+</table>
+
+### Complete fixture inventory
+
+All 12 canonical fixture pages are retained under `tests/fixtures/`:
+
+| Fixture | Style / role |
+|---|---|
+| [`vidmindi-lunar-outpost`](tests/fixtures/vidmindi-lunar-outpost/index.html) | Miniature Diorama — gallery capture |
+| [`vidmindi-miniature-railway`](tests/fixtures/vidmindi-miniature-railway/index.html) | Additional Miniature Diorama fixture |
+| [`vidps2-retro-garage`](tests/fixtures/vidps2-retro-garage/index.html) | Retro PS2 — gallery capture |
+| [`vidpixel-river-crossing`](tests/fixtures/vidpixel-river-crossing/index.html) | Pixel Art — gallery capture |
+| [`vidcomic-city-delivery`](tests/fixtures/vidcomic-city-delivery/index.html) | Comic Book — gallery capture |
+| [`vidbrick-construction-yard`](tests/fixtures/vidbrick-construction-yard/index.html) | Toy Brick — gallery capture |
+| [`vidclay-garden-delivery`](tests/fixtures/vidclay-garden-delivery/index.html) | Claymation — gallery capture |
+| [`vidpaper-forest-crossing`](tests/fixtures/vidpaper-forest-crossing/index.html) | Paper Cutout — gallery capture |
+| [`vidlowpoly-mountain-cablecar`](tests/fixtures/vidlowpoly-mountain-cablecar/index.html) | Low-Poly 3D — gallery capture |
+| [`vidriso-lighthouse-signal`](tests/fixtures/vidriso-lighthouse-signal/index.html) | Risograph — gallery capture |
+| [`cross-style-mountain-bridge / miniature-diorama`](tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html) | Cross-style fixture |
+| [`cross-style-mountain-bridge / retro-ps2`](tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html) | Cross-style fixture |
+
+The two cross-style pages and the extra railway page are included in the repository's fixture checks; the gallery screenshots represent the nine primary style examples.
 
 ## Repository structure
 
@@ -290,8 +328,8 @@ Three.js fixture pages may load Three.js from a CDN and therefore need network a
 - [Release manifest and integrity digests](RELEASE_MANIFEST.json)
 - [Recorded release validation](tsavskill_release_validation.json)
 - [Static release checker](tests/check_release.py)
-- [Main orchestration skill](.github/skills/vskills/SKILL.md)
-- [Scene-production skill](.github/skills/scene-production/SKILL.md)
+- [Scene-production — central capability](.github/skills/scene-production/SKILL.md)
+- [Parent orchestration guidance](.github/skills/vskills/SKILL.md)
 - [Engine-routing contract](.github/skills/scene-production/references/engine-integration.md)
 - [HTML backend skill](.github/skills/scene-prodhtml/SKILL.md)
 
@@ -299,7 +337,7 @@ Three.js fixture pages may load Three.js from a CDN and therefore need network a
 
 <div align="center">
 
-**Your scene. Your source. Your direction.**
+**Your scene. Your engine. Your direction.**
 
 *Choose the production capability, add a compatible style if desired, and validate the actual result.*
 
