@@ -1,538 +1,306 @@
 <div align="center">
 
-# TSA VSkills
+# TSAVSkill
 
-### Build modular scenes with AI coding agents
+### Modular visual-scene production guidance for AI coding agents
 
-**Main TSA production skill · Image-to-3D character workflow · Canonical character integration · Nine optional visual styles**
+Build user-defined scenes with a clear separation between production workflow, renderer, optional visual style, and external engine.
 
-[Install](#-quick-start--install-di-github-Copilot-cli) · [Core workflows](#-workflow-utama-tsa-vskills) · [Skill catalog](#-skill-yang-tersedia) · [Visual styles](#-contoh-penggunaan-di-Copilot-cli) · [Combine](#-kombinasi-skill) · [Troubleshooting](#-troubleshooting)
+[Quick start](#quick-start) · [Visual gallery](#nine-visual-styles) · [Architecture](#modular-architecture) · [Installation](#installation) · [Validation](#validation-and-limitations)
+
+![Release](https://img.shields.io/badge/release-2.0.0-blue)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
+![Skills](https://img.shields.io/badge/canonical%20skills-12-6f42c1)
+![Visual styles](https://img.shields.io/badge/visual%20styles-9-ff8c42)
 
 </div>
 
 ---
 
-> **TSA VSkills bukan hanya paket sembilan gaya visual.** `vskills` adalah skill utama untuk mengarahkan pekerjaan produksi visual lintas backend. `scene-production` menangani integrasi produksi universal; `scene-prodhtml` adalah backend HTML/Three.js/Canvas 2D bawaan; sembilan `vid*` adalah gaya tampilan opsional. Subjek, karakter, cerita, kamera, dan aksi tetap mengikuti instruksi pengguna.
+## Visual showcase
 
-## ✨ Highlights
+The short reel below is a slideshow made from real browser screenshots of the repository's existing HTML fixtures. It does not create or replace a scene.
 
-- **Scene milik pengguna, bukan template tetap.** Jelaskan objek, lingkungan, aksi, kamera, durasi, dan hasil yang kamu inginkan.
-- **True 3D or 2D.** Gunakan Three.js untuk geometri volumetrik 3D; Canvas 2D ketika memang sesuai dengan scene.
-- **Image-to-3D character workflow.** Pengguna dapat memberikan PNG/JPG sebagai referensi visual untuk membuat karakter Three.js volumetrik, dengan wajah, mata, mulut, proporsi dan pivot yang dapat diperiksa. Ini workflow yang diarahkan `vskills`, **bukan child skill mandiri yang sudah divalidasi end-to-end**.
-- **Canonical-source integration.** Ketika HTML karakter/model asli diberikan, agent harus membaca implementasi aktual dan mempertahankan geometri, hierarchy, material, wajah dan pivot—bukan membuat karakter yang sekadar mirip.
-- **Scene-first workflow.** Produksi scene dengan satu kemampuan operasional dan, jika dibutuhkan, satu gaya visual utama.
-- **Evidence-based validation.** Pemeriksaan source dan Python bukan pengganti browser, animasi, dan visual acceptance.
-- **Examples included.** Fixture HTML di `tests/fixtures/` dapat dijadikan contoh dan pemeriksaan regresi.
+<p align="center">
+  <img src="docs/media/nine-styles-showcase.gif" alt="Nine-frame slideshow of the nine existing TSAVSkill visual-style fixtures" width="720">
+</p>
 
-**Cakupan dan batas rilis:** `vskills` adalah pengarah utama yang mencakup permintaan karakter, integrasi sumber karakter, dan produksi scene; `scene-production` adalah capability universal dan `scene-prodhtml` adalah backend HTML yang tersedia. Pembuatan karakter 3D dari gambar dan integrasinya dapat diminta melalui prompt di bawah, tetapi **belum tersedia sebagai child skill khusus atau workflow end-to-end yang terbukti pada paket publik**. `vskills` juga menguraikan jalur modular film, video breakdown, dan scene assembly pada tingkat perencanaan. Tidak ada jaminan kualitas otomatis, MP4 export, atau visual PASS tanpa pengujian.
+The gallery contains one canonical style fixture per style. Screenshots were captured from pages served over local HTTP in Chrome on 2026-12-21. They are illustrative snapshots, not a production acceptance result.
 
-## 🔗 Official repository
+## Nine visual styles
 
-- **GitHub:** https://github.com/amritsalahudin69/tsavskill/
-- **HTTPS clone:** `https://github.com/amritsalahudin69/tsavskill.git`
-- **SSH clone:** `git@github.com:amritsalahudin69/tsavskill.git`
-- **GitHub CLI:** `gh repo clone amritsalahudin69/tsavskill`
+Each style is optional presentation guidance. It does not select a scene, change the user's story, or provide a renderer or export engine.
 
-## 🚀 Quick start — install di GitHub Copilot CLI
+<table>
+  <tr>
+    <td align="center"><a href="tests/fixtures/vidmindi-lunar-outpost/index.html"><img src="docs/media/vidmindi-lunar-outpost.png" alt="Miniature Diorama: lunar outpost" width="280"></a><br><b>Miniature Diorama</b><br><code>vidmindi</code></td>
+    <td align="center"><a href="tests/fixtures/vidps2-retro-garage/index.html"><img src="docs/media/vidps2-retro-garage.png" alt="Retro PS2: garage scene" width="280"></a><br><b>Retro PS2</b><br><code>vidps2</code></td>
+    <td align="center"><a href="tests/fixtures/vidpixel-river-crossing/index.html"><img src="docs/media/vidpixel-river-crossing.png" alt="Pixel Art: boat crossing a river" width="280"></a><br><b>Pixel Art</b><br><code>vidpixel</code></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="tests/fixtures/vidcomic-city-delivery/index.html"><img src="docs/media/vidcomic-city-delivery.png" alt="Comic Book: city delivery" width="280"></a><br><b>Comic Book</b><br><code>vidcomic</code></td>
+    <td align="center"><a href="tests/fixtures/vidbrick-construction-yard/index.html"><img src="docs/media/vidbrick-construction-yard.png" alt="Toy Brick: construction yard" width="280"></a><br><b>Toy Brick</b><br><code>vidbrick</code></td>
+    <td align="center"><a href="tests/fixtures/vidclay-garden-delivery/index.html"><img src="docs/media/vidclay-garden-delivery.png" alt="Claymation: garden delivery" width="280"></a><br><b>Claymation</b><br><code>vidclay</code></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="tests/fixtures/vidpaper-forest-crossing/index.html"><img src="docs/media/vidpaper-forest-crossing.png" alt="Paper Cutout: forest crossing" width="280"></a><br><b>Paper Cutout</b><br><code>vidpaper</code></td>
+    <td align="center"><a href="tests/fixtures/vidlowpoly-mountain-cablecar/index.html"><img src="docs/media/vidlowpoly-mountain-cablecar.png" alt="Low-Poly 3D: mountain cable car" width="280"></a><br><b>Low-Poly 3D</b><br><code>vidlowpoly</code></td>
+    <td align="center"><a href="tests/fixtures/vidriso-lighthouse-signal/index.html"><img src="docs/media/vidriso-lighthouse-signal.png" alt="Risograph: lighthouse signal" width="280"></a><br><b>Risograph</b><br><code>vidriso</code></td>
+  </tr>
+</table>
 
-**Untuk kandidat RC ini, gunakan ZIP lokal dan [INSTALL.md](INSTALL.md).** Contoh clone di bawah hanya untuk distribusi yang sudah dipublikasikan; remote main belum tentu memuat kandidat ini.
+### Complete visual-fixture inventory
 
-**Persyaratan:** GitHub Copilot CLI yang sudah terpasang dan login, Git, serta folder proyek tempat kamu ingin menggunakan skills. Untuk menjalankan preview dibutuhkan browser; Python 3 digunakan untuk validator yang disertakan.
+All 12 canonical fixture pages are retained under `tests/fixtures/`:
 
-### Opsi A — install menggunakan prompt agent + link GitHub
+| Fixture | Style / role |
+|---|---|
+| [`vidmindi-lunar-outpost`](tests/fixtures/vidmindi-lunar-outpost/index.html) | Miniature Diorama — gallery capture |
+| [`vidmindi-miniature-railway`](tests/fixtures/vidmindi-miniature-railway/index.html) | Additional Miniature Diorama fixture |
+| [`vidps2-retro-garage`](tests/fixtures/vidps2-retro-garage/index.html) | Retro PS2 — gallery capture |
+| [`vidpixel-river-crossing`](tests/fixtures/vidpixel-river-crossing/index.html) | Pixel Art — gallery capture |
+| [`vidcomic-city-delivery`](tests/fixtures/vidcomic-city-delivery/index.html) | Comic Book — gallery capture |
+| [`vidbrick-construction-yard`](tests/fixtures/vidbrick-construction-yard/index.html) | Toy Brick — gallery capture |
+| [`vidclay-garden-delivery`](tests/fixtures/vidclay-garden-delivery/index.html) | Claymation — gallery capture |
+| [`vidpaper-forest-crossing`](tests/fixtures/vidpaper-forest-crossing/index.html) | Paper Cutout — gallery capture |
+| [`vidlowpoly-mountain-cablecar`](tests/fixtures/vidlowpoly-mountain-cablecar/index.html) | Low-Poly 3D — gallery capture |
+| [`vidriso-lighthouse-signal`](tests/fixtures/vidriso-lighthouse-signal/index.html) | Risograph — gallery capture |
+| [`cross-style-mountain-bridge / miniature-diorama`](tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html) | Cross-style fixture |
+| [`cross-style-mountain-bridge / retro-ps2`](tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html) | Cross-style fixture |
 
-1. Buka terminal di **root proyek tujuan**, lalu jalankan `copilot` untuk masuk ke GitHub Copilot CLI.
-2. Tempel instruksi berikut **sebagai pesan biasa di sesi Copilot CLI** (bukan perintah shell):
+The two cross-style pages and the extra railway page are included in the repository's fixture checks; the gallery screenshots represent the nine primary style examples.
 
-```text
-Install TSA VSkills from this GitHub repository:
-https://github.com/amritsalahudin69/tsavskill
+## What is TSAVSkill?
 
-Read the repository's README and inspect its .github/skills/ directories.
-Install the complete vskills, scene-production, scene-prodhtml, and nine vid* skills into
-.github/skills/ in my CURRENT project, preserving each skill's nested
-references and scripts. Do not alter unrelated existing skills or files.
-If a target skill already exists, show the conflict before overwriting.
-Do not install the project's test fixtures as skills.
+TSAVSkill Modular v2.0.0 Stable is a GitHub repository of **12 portable agent-skill instruction packages** for visual scene work:
 
-After copying, reload skills with /skills reload if supported, then verify
-with /skills list (or copilot skill list from the terminal). Check all 12
-names: vskills, scene-production, scene-prodhtml, vidmindi, vidps2, vidpixel, vidcomic,
-vidbrick, vidclay, vidpaper, vidlowpoly, vidriso.
+- **`vskills`** is the production-guidance entry point for choosing the needed operation and optional style.
+- **`scene-production`** describes renderer-independent scene implementation and engine routing.
+- **`scene-prodhtml`** is the bundled browser implementation backend for Three.js and Canvas 2D.
+- **Nine `vid*` skills** describe optional visual treatments.
 
-Report the actual files installed, exact destination, detected skills,
-missing dependencies, and any commands you could not execute. Never claim
-installation PASS without verifying the local files and discovery result.
+The package is modular guidance, not a scene generator or universal renderer. The user's scene brief remains the source of truth. Fixtures are reference examples and static regression inputs, not templates that replace user requirements.
+
+## Modular architecture
+
+```mermaid
+flowchart LR
+    U[User scene brief] --> V[vskills<br/>production guidance]
+    V --> O[scene-production<br/>operation capability]
+    O --> R[Engine routing contract]
+    R -->|unbound and compatible| H[scene-prodhtml<br/>Three.js or Canvas 2D]
+    R -->|explicit or existing binding| X[External engine<br/>verify capability and delivery]
+    S[Nine optional visual-style skills] -. compatible presentation only .-> O
+    F[12 canonical HTML fixtures] --> Q[Static structural checks]
+    H --> Q
 ```
 
-> Memberikan **link GitHub saja tidak otomatis memasang skill**. Agent perlu menyalin direktori skill ke lokasi yang didukung, lalu memverifikasi discovery. Agent mungkin meminta persetujuan sebelum menjalankan shell command atau menimpa file.
+Engine selection follows **explicit user choice → compatible existing project binding → HTML backend when suitable and unbound**. A style does not select an engine. An unavailable explicit engine or incompatible output requirement is a blocker, not permission to silently fall back.
 
-### Opsi B — install manual (paling mudah diverifikasi)
+## Skill responsibilities
 
-Jalankan ini dari root **proyek tujuan** (Linux / macOS / WSL; contoh di bawah tidak menghapus skills lama):
+| Skill | Responsibility |
+|---|---|
+| `vskills` | Main guidance for production mode, operation capability, style selection, and source authority |
+| `scene-production` | Renderer-independent implementation workflow and engine-routing contract |
+| `scene-prodhtml` | HTML backend guidance for Three.js and Canvas 2D scenes |
+| `vidmindi` | Miniature Diorama presentation |
+| `vidps2` | Retro PS2-inspired 3D presentation |
+| `vidpixel` | Crisp, grid-based Pixel Art presentation |
+| `vidcomic` | Inked Comic Book presentation |
+| `vidbrick` | Modular Toy Brick construction |
+| `vidclay` | Handmade Claymation presentation |
+| `vidpaper` | Layered Paper Cutout presentation |
+| `vidlowpoly` | Faceted Low-Poly 3D presentation |
+| `vidriso` | Layered Risograph print presentation |
+
+The nine style skills are presentation guidance only. Prompt aliases such as `Use the vidpixel skill` are not verified native slash commands.
+
+## Installation
+
+Install the complete `.github/skills/` sibling set into the target project's `.github/skills/`. Review name conflicts before copying; do not overwrite existing skills. These examples assume the repository has already been cloned or extracted.
+
+### Windows — PowerShell
+
+Run from the target project root:
+
+```powershell
+$src = 'C:\path\to\tsavskill\.github\skills'
+$dest = Join-Path (Get-Location) '.github\skills'
+$skills = @(Get-ChildItem -LiteralPath $src -Directory)
+if ($skills.Count -ne 12) { throw "Expected 12 source skills; found $($skills.Count)" }
+
+$conflicts = @($skills | Where-Object { Test-Path (Join-Path $dest $_.Name) })
+if ($conflicts.Count -gt 0) {
+  $conflicts | ForEach-Object { Write-Error "Conflict: $($_.Name)" }
+  throw 'Resolve skill conflicts before copying.'
+}
+
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
+foreach ($skill in $skills) {
+  Copy-Item -LiteralPath $skill.FullName -Destination $dest -Recurse -ErrorAction Stop
+}
+Get-ChildItem -LiteralPath $dest -Directory | Select-Object -ExpandProperty Name
+```
+
+### WSL — Bash
+
+Run from the target project root. Set `SRC` to the cloned or extracted repository path:
 
 ```bash
-# Clone the TSA VSkills repository using HTTPS.
-git clone --depth 1 https://github.com/amritsalahudin69/tsavskill.git /tmp/tsa-vskills-source
+SRC="/path/to/tsavskill/.github/skills"
+DEST=".github/skills"
 
-# Review conflicts before copying; do not overwrite unrelated skills.
-mkdir -p .github/skills
-cp -nR /tmp/tsa-vskills-source/.github/skills/. .github/skills/
+count=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | wc -l)
+[ "$count" -eq 12 ] || { echo "Expected 12 source skills; found $count" >&2; exit 1; }
 
-# Review copied files and ensure no required references/scripts are missing.
-find .github/skills -name SKILL.md -print
+mkdir -p "$DEST"
+for skill in "$SRC"/*/; do
+  name=$(basename "$skill")
+  if [ -e "$DEST/$name" ]; then
+    echo "Conflict: $DEST/$name; resolve before copying" >&2
+    exit 1
+  fi
+done
+
+for skill in "$SRC"/*/; do cp -a "$skill" "$DEST/"; done
+find "$DEST" -mindepth 2 -maxdepth 2 -name SKILL.md -print
 ```
 
-`cp -nR` menghindari penggantian file yang sudah ada, tetapi pada direktori skill yang sudah ada kamu tetap perlu memeriksa apakah salinannya lengkap dan sesuai versi. Jika ada konflik, selesaikan secara eksplisit—jangan menganggap instalasi berhasil hanya dari hasil `cp`.
+For detailed install, backup, conflict, and rollback guidance, see [`INSTALL.md`](INSTALL.md).
 
-**Alternatif akses repository:** Pilih salah satu cara clone sesuai autentikasi yang tersedia (semua mengarah ke repository yang sama):
+## Native skill discovery
 
-```bash
-# HTTPS
-git clone https://github.com/amritsalahudin69/tsavskill.git
-
-# SSH (requires a configured GitHub SSH key)
-git clone git@github.com:amritsalahudin69/tsavskill.git
-
-# GitHub CLI (requires gh installed and authenticated)
-gh repo clone amritsalahudin69/tsavskill
-```
-
-Jika ingin memasang skill ke proyek lain, salin folder `.github/skills/` dari hasil clone ke `.github/skills/` di proyek tujuan; jangan mengganti file proyek yang sudah ada tanpa pemeriksaan.
-
-**Opsional:** Jika GitHub CLI `gh skill` tersedia dalam versi yang mendukung fitur preview, periksa `gh skill --help`, `gh skill preview amritsalahudin69/tsavskill <skill>`, dan `gh skill install --help`. Dukungan repositori dengan skill dalam direktori tersembunyi `.github/skills/` mungkin membutuhkan `--allow-hidden-dirs`. Alur manual di atas tetap dapat dipakai tanpa fitur preview ini.
-
-### Verifikasi setelah install
-
-**Di dalam Copilot CLI:**
+File installation and native discovery are separate checks. In the target project, use the commands supported by the installed host:
 
 ```text
 /skills reload
 /skills list
-/skills info vskills
-/skills info scene-production
-/skills info vidlowpoly
 ```
 
-**Di terminal biasa, di root proyek yang sama:**
+Or, where supported, from a terminal:
 
 ```bash
 copilot skill list
 ```
 
-Harus terdeteksi **12 skill project**: `vskills`, `scene-production`, `scene-prodhtml`, dan sembilan gaya di bawah ini. Jika kurang, cek folder kerja, path `.github/skills/<name>/SKILL.md`, dan apakah file referensi di `scene-production/` ikut tersalin.
+Confirm all 12 names listed above. `/skills` support and automatic project-skill discovery vary by host/version; this repository does **not** claim that discovery has been validated for every agent. See [`INSTALL.md`](INSTALL.md) for verification details.
 
-> `/skills` membuka pengelolaan skill di Copilot CLI; `/skills list` menampilkan daftar. Perintah dan pengalaman UI bisa berbeda menurut versi CLI. Tidak ada kebutuhan untuk mendaftarkan alias shell `/vidlowpoly` secara terpisah.
+## Quick start
 
-## 🧩 Skill yang tersedia
+1. Install the 12 sibling skill directories into a project.
+2. Verify that the target agent discovers the installed skills.
+3. Describe the scene, subject, action, camera, duration, output, and constraints in an ordinary agent prompt.
+4. Name `scene-production` for implementation; add zero or one compatible style skill only when wanted.
+5. Run the resulting artifact and report source, runtime, visual, motion, and delivery evidence separately.
 
-### Core capabilities
-
-| Skill | Peran | Contoh tugas |
-|---|---|---|
-| **`vskills`** | **Skill utama TSA**: routing kebutuhan karakter-dari-gambar, source canonical, scene, dan opsi style | Arahkan gambar → HTML karakter → scene animasi |
-| **`scene-production`** | Integrasi scene universal dan pemilihan backend; HTML default melalui `scene-prodhtml` | Animasi truk RC melewati jalan berbatu |
-| **`scene-prodhtml`** | Backend HTML, Three.js dan Canvas 2D | Implementasi scene browser |
-
-### Nine optional visual styles
-
-| Skill | Style | Karakter visual | Renderer lazim |
-|---|---|---|---|
-| `vidmindi` | **Miniature Diorama** | Dunia miniatur, set maket, skala kecil | Three.js |
-| `vidps2` | **Retro PS2** | 3D era konsol awal 2000-an | Three.js |
-| `vidpixel` | **Pixel Art** | Piksel tajam, sprite, palet terbatas | Canvas 2D |
-| `vidcomic` | **Comic Book** | Garis tinta, halftone, warna komik | Canvas 2D |
-| `vidbrick` | **Toy Brick** | Konstruksi balok mainan, plastik, stud | Three.js |
-| `vidclay` | **Claymation** | Permukaan plastisin, nuansa stop motion | Three.js |
-| `vidpaper` | **Paper Cutout** | Potongan kertas bertumpuk, puppet | Canvas 2D |
-| `vidlowpoly` | **Low-Poly 3D** | Geometri faceted, flat shading, bentuk 3D | Three.js |
-| `vidriso` | **Risograph** | Spot ink, grain, overprint, registrasi tinta | Canvas 2D |
-
-**Retro Anime 2D tidak tersedia:** implementasi eksperimennya sudah dipensiunkan dan bukan bagian katalog aktif.
-
-## 🎬 Workflow utama TSA VSkills
-
-**Mulai dari tujuan pengguna, bukan dari pilihan visual style.** TSA VSkills dapat diarahkan untuk membuat karakter 3D, mengintegrasikan karakter yang sudah ada ke scene, dan menghasilkan animasi HTML. Sembilan `vid*` hanya opsi gaya tambahan. Karena paket ini belum memiliki `character-creation/SKILL.md`, contoh image-to-3D berikut adalah **prompt untuk `vskills` + `scene-production`**, bukan slash command atau fitur terpisah yang telah terbukti otomatis.
-
-### A. Gambar PNG/JPG → karakter 3D Three.js
-
-**Input:** simpan gambar referensi di proyek, misalnya `assets/characters/hero.png`. Gambar menetapkan identitas visual; satu gambar saja tidak membuktikan desain sisi belakang atau topologi tersembunyi.
-
-**Prompt di dalam Copilot CLI** (ubah path gambar sesuai proyek):
+Example prompt:
 
 ```text
-Use the /vskills skill as the main TSA production guide.
-Use /scene-production for Three.js implementation.
-
-OBJECTIVE
-Build a reusable, genuinely volumetric 3D character from:
-assets/characters/hero.png
-
-SOURCE OF TRUTH
-Inspect the actual reference image. Preserve the observable silhouette,
-head/body proportions, eye and mouth placement, facial features, colors,
-clothing and distinctive details. Separate observed details from guesses
-about unseen surfaces.
-
-IMPLEMENTATION
-Create actual Three.js meshes and materials, not a flat PNG billboard.
-Organize named geometry groups and meaningful independent pivots for head,
-arms and legs. Make eyes and mouth visible. Do not force a box-shaped body
-when the image shows a different form.
-
-OUTPUT
-Create characters/hero.html as a reusable standalone inspection scene.
-Show front, side and three-quarter views; keep the character source separable
-from preview camera/stage and unrelated game code.
-
-VALIDATION
-Check dependencies, syntax, browser rendering when available, visible
-3D volume, face, pivots and proportions. Report NOT_TESTED when a visual
-or runtime check was not actually performed. Do not claim a perfect match.
-Preserve unrelated project files.
+Use vskills for production guidance and scene-production to implement this
+user-defined scene as a standalone HTML animation:
+a small delivery truck crosses a wooden bridge in a mountain village.
+Use a 12-second duration and a slow tracking camera. Apply vidmindi as the
+single optional visual style. Preserve this scene brief; do not substitute
+fixture content. Report what you actually tested.
 ```
 
-**Output yang diminta:** `characters/hero.html` berisi model Three.js nyata dengan preview. **Acceptance wajib manual:** inspeksi depan/samping/3⁄4; pastikan mata dan mulut ada, tubuh tidak gepeng, anggota tubuh terhubung, pivot benar, tidak ada layar kosong. Validator struktural tidak cukup untuk membuktikan kemiripan gambar. Bila model tidak memadai, koreksi geometri dan hierarkinya sebelum memakai karakter dalam film/game.
+## Example production prompts
 
-### B. HTML karakter canonical → scene animasi baru
-
-**Input:** HTML karakter yang benar-benar sudah diterima, misalnya `characters/hero.html`. File HTML ini—bukan sekadar screenshot—menjadi **canonical implementation source** untuk scene berikutnya.
+### A user-defined browser scene
 
 ```text
-Use /vskills as the main production guide and /scene-production for Three.js.
-
-CANONICAL CHARACTER SOURCE
-characters/hero.html
-
-Read the actual HTML/JavaScript source first. Identify and reuse the real
-geometry, hierarchy, pivots, materials, colors, face details, proportions,
-and existing animation capabilities. Do NOT recreate a lookalike from
-an image, description, or memory. Keep the original source unchanged.
-
-SCENE
-Build scenes/hero-garden.html: the same character walks through a garden,
-stops by a bench, waves and walks away. Duration 15 seconds, 16:9,
-tracking camera, no HUD. Integrate the source character into one coherent
-Three.js scene and timeline; animate existing pivots where possible.
-
-VALIDATION
-Inspect source reuse, geometry, motion, ground contact, browser runtime
-and visual fidelity separately. If the source lacks a required articulation,
-report the exact limitation instead of inventing a rig or replacing it.
+Use scene-production and vidpixel.
+Create a Canvas 2D animation of a paper boat crossing a river to a dock.
+Keep the boat, river, dock, and crossing action as described. Use a crisp
+pixel grid, an 8-second loop, and no captions. Deliver one runnable HTML
+file. Report browser and visual checks separately from source checks.
 ```
 
-**Perbedaan yang wajib dipahami:** dalam workflow A gambar menentukan **apa yang dibangun**; dalam workflow B HTML yang sudah ada menentukan **kode dan konstruksi karakter yang harus dipertahankan**. Mengganti model lama dengan model 'mirip' bukan integrasi canonical.
-
-### C. Gambar → karakter HTML → scene dengan style opsional
-
-Jalankan **A** dahulu dan terima hasil karakter. Baru jalankan **B**, dengan gaya lingkungan opsional. Contoh untuk karakter yang *sudah* lolos inspeksi:
+### Integrate a canonical character
 
 ```text
-Use /vskills and /scene-production. Use /vidmindi as the single primary
-visual style for the NEW environment.
-
-Read characters/hero.html as canonical Three.js character source.
-Reuse its real geometry, material identity, face and limb pivots; do not
-replace or restyle the character without permission.
-
-Build scenes/hero-miniature-village.html: the accepted character crosses
-a tiny wooden bridge in a miniature village, with a slow tracking camera,
-12-second animation, no UI. Keep source character unchanged.
-Report actual syntax, browser, and visual checks separately.
+Use vskills and scene-production. Read characters/hero.html first as the
+canonical character source. Preserve its actual geometry, materials,
+hierarchy, facial identity, and pivots; do not replace it with a lookalike.
+Build a new garden scene in which this character walks, stops, and waves.
+Report unsupported motion or validation limits explicitly.
 ```
 
-**Kombinasi di atas adalah** `vskills` (arahan) + `scene-production` (implementasi) + **maksimal satu gaya visual utama**. `vidmindi` memandu gaya lingkungan, bukan izin mengubah identitas canonical karakter. Tidak ada klaim bahwa semua gaya 2D kompatibel langsung dengan karakter Three.js volumetrik.
-
-### D. Memeriksa hasil di browser
-
-Jalankan dari root proyek:
-
-```bash
-python3 -m http.server 8765 --bind 127.0.0.1
-```
-
-Buka `http://localhost:8765/characters/hero.html` untuk inspeksi karakter atau `http://localhost:8765/scenes/hero-garden.html` untuk scene. Gunakan Console browser untuk memastikan modul dan aset termuat. Jika output merupakan scene animasi Three.js yang memenuhi kontrak validator, periksa pula:
-
-```bash
-python3 .github/skills/scene-prodhtml/scripts/validate_scene.py \
-  --renderer threejs scenes/hero-garden.html
-```
-
-**Status kejujuran:** prompt di bagian ini menjelaskan cara **meminta** workflow, bukan bukti bahwa setiap agent dapat merekonstruksi karakter 3D berkualitas dari setiap gambar. Hasilnya tetap membutuhkan inspeksi dan revisi visual.
-
----
-
-## 💬 Contoh penggunaan di Copilot CLI
-
-Setelah skill terdeteksi, ketik **prompt berikut di sesi Copilot CLI**. Bentuk `Use the /skill-name skill ...` merujuk skill bernama itu; ini **bukan** perintah shell dan tidak menjamin setiap versi host menyediakan slash command mandiri untuk tiap skill.
-
-### 3D compiler
-
-| Kemampuan utama             | Panduan baru                                                         |
-| --------------------------- | -------------------------------------------------------------------- |
-| Image → 3D Character        | Cara menggunakan PNG/JPG untuk membuat model Three.js volumetrik     |
-| 3D Character → HTML         | Membuat karakter mandiri dengan mata, mulut, tubuh 3D, dan pivot     |
-| Canonical Character → Scene | Menggunakan implementasi HTML karakter asli tanpa membangun ulang    |
-| Character + Visual Style    | Menggabungkan karakter yang sudah diterima dengan gaya opsional      |
-| Validation                  | Cara menjalankan HTML, memeriksa wajah, geometri, pivot, dan animasi |
-
-Setiap workflow sudah memiliki contoh prompt AI agent CLI siap salin.
-
-### 1. Membuat karakter dari gambar
-```text
-Use /vskills and /scene-production.
-
-Build a reusable volumetric Three.js character
-from assets/characters/hero.png.
-
-Preserve the actual facial features, eyes, mouth,
-body proportions, costume, colors and details.
-
-Create characters/hero.html with front, side
-and three-quarter inspection views.
-```
-
-### 2. Menggunakan karakter dalam scene
-```text
-Use /vskills and /scene-production.
-
-Read characters/hero.html as the canonical source.
-Reuse its real geometry, hierarchy, materials
-and articulation. Do not create a lookalike.
-
-Build a 15-second Three.js garden scene with
-the character walking, stopping and waving.
-```
-
-### 3. Menambahkan gaya visual
-```text
-Use /vskills, /scene-production and /vidmindi.
-
-Preserve the canonical character from
-characters/hero.html.
-
-Build a miniature village environment and
-animate the same character crossing a bridge.
-```
-
-###
-```text
-
-```
-
-----------------------------------------------------------------------------------------------------------------
-### 1. Gunakan skill utama tanpa menentukan gaya
+### Apply a visual style without changing the scene
 
 ```text
-Use the /vskills skill. I want to create a standalone browser animation:
-a small RC dump truck carries sand over a rocky mountain road.
-Plan the appropriate production operation, preserve the scene brief,
-then use /scene-production to implement one runnable Three.js HTML.
-Duration: 15 seconds. Camera: low tracking shot. No HUD or captions.
-Report actual source, runtime, and visual validation separately.
+Use scene-production and vidlowpoly as the only primary visual style.
+Implement my supplied scene brief as volumetric Three.js geometry.
+Keep all specified subjects, actions, camera constraints, and output
+requirements. Do not copy the repository's fixture scene into my result.
 ```
 
-### 2. Miniature Diorama
+Use the skill names in prompts unless the host documents and verifies a native alias. A style skill alone does not implement or render a scene.
 
-```text
-Use the /scene-production and /vidmindi skills.
-Build a 12-second Three.js HTML animation of a miniature red train
-crossing a tiny wooden bridge in a mountain village. Warm afternoon
-lighting; camera slowly pushes in; no overlay. Deliver the HTML file.
-```
+## External visual-engine integration
 
-### 3. Retro PS2
+`scene-production` includes an engine-routing contract that distinguishes production guidance, visual style, runtime backend, and delivery. A user-selected or already-bound engine takes priority when compatible. The bundled `scene-prodhtml` backend is the default only for a suitable, otherwise-unbound HTML scene.
 
-```text
-Use the /scene-production and /vidps2 skills.
-Create a 10-second early-2000s console-style 3D scene of a courier
-riding a scooter through a coastal city. Use a third-person follow
-camera, simple fog, low-resolution game-like materials. Output HTML.
-```
+**VIDSOFT is external and is not included or validated by this repository.** Its name or skill instructions are not proof that its runtime, assets, interoperability, or MP4 delivery are available. When VIDSOFT is explicitly requested, verify the actual implementation and required output in that environment. If the required engine or delivery is unavailable, report the blocker; do not silently substitute HTML or claim a validated external render.
 
-### 4. Pixel Art
+The same evidence boundary applies to other external production domains such as `/execution` and `/buildcharacter`; they are not bundled in this package. Read the [engine-integration contract](.github/skills/scene-production/references/engine-integration.md) before making a hybrid binding.
 
-```text
-Use the /scene-production and /vidpixel skills.
-Create an 8-second Canvas 2D animation of a fox jumping across
-stepping stones in a river. Crisp nearest-neighbor pixels, parallax
-clouds, and a looping jump. Output a standalone HTML file.
-```
-
-### 5. Comic Book
-
-```text
-Use the /scene-production and /vidcomic skills.
-Animate a bicycle messenger entering a busy city intersection in a
-comic-book style, with bold outlines and halftone shadows. 10 seconds,
-landscape 16:9, no text balloons. Output HTML.
-```
-
-### 6. Toy Brick
-
-```text
-Use the /scene-production and /vidbrick skills.
-Create a Three.js construction scene in which a toy-brick crane lifts
-and places a large block onto a small building. 12 seconds, clear
-mechanical movement, soft studio lighting. Output HTML.
-```
-
-### 7. Claymation
-
-```text
-Use the /scene-production and /vidclay skills.
-Create a 10-second claymation-style scene of a small turtle delivering
-a letter through a garden. Handmade clay appearance, gentle stop-motion
-movement, coherent ground contact. Output HTML.
-```
-
-### 8. Paper Cutout
-
-```text
-Use the /scene-production and /vidpaper skills.
-Create a layered paper-cutout forest with a deer walking behind trees,
-subtle paper shadows and moving clouds. 12 seconds, Canvas 2D, 16:9.
-Output HTML.
-```
-
-### 9. Low-Poly 3D
-
-```text
-Use the /scene-production and /vidlowpoly skills.
-Create a Three.js cable car traveling between two mountain stations.
-Show a mechanically plausible cable/hanger connection, smooth
-acceleration and deceleration, clear docking, and readable terrain.
-15 seconds. Output a runnable HTML animation.
-```
-
-### 10. Risograph
-
-```text
-Use the /scene-production and /vidriso skills.
-Create a 10-second Canvas 2D scene of a lighthouse signaling to a
-sailboat in a coastal landscape. Limit the print to four ink colors,
-with subtle halftone, grain and fixed registration offsets. Output HTML.
-```
-
-## 🔀 Kombinasi skill
-
-**Kombinasi yang didukung secara desain:** satu *operation capability* + **nol atau satu primary visual style**, dikoordinasikan oleh `vskills` bila diperlukan. Ini bukan mencampur sembilan gaya menjadi satu efek. Contoh:
-
-```text
-Use the /vskills skill as the production guide.
-Use /scene-production for implementation and /vidlowpoly as the ONLY
-primary visual style.
-
-Make a standalone 15-second Three.js scene: a yellow RC dump truck
-climbs a winding hill while a second RC trailer waits near the summit.
-The world should use low-poly faceted terrain and coherent physics-like
-acceleration. Camera tracks from 3 meters in front of the lead truck.
-No UI, titles, timer, or subtitles. Keep all objects visibly 3D.
-Deliver runnable HTML and report what was actually browser-tested.
-```
-
-Untuk memakai **karakter HTML canonical milik sendiri**:
-
-```text
-Use /vskills and /scene-production, with /vidclay as the primary style.
-Read the supplied character HTML source FIRST. Preserve its actual
-geometry, hierarchy, facial identity, materials and limb pivots.
-Integrate that implementation into a new Three.js garden scene.
-Do NOT replace the character with a lookalike or a flat image.
-If the supplied source cannot support the motion, explain the limitation.
-```
-
-Tidak ada klaim bahwa `vskills` memiliki mesin gabung otomatis atau bahwa dua visual style (`vidpixel` + `vidlowpoly`, misalnya) dapat dipadukan secara konsisten. **Multi-style blending** perlu spesifikasi tersendiri dan pengujian; jangan diasumsikan didukung.
-
-## 🛠 Validasi hasil scene
-
-Dari root proyek yang sudah memasang `scene-production`:
-
-```bash
-# For a Three.js HTML scene
-python3 .github/skills/scene-prodhtml/scripts/validate_scene.py \
-  --renderer threejs path/to/scene.html
-
-# For a Canvas 2D HTML scene
-python3 .github/skills/scene-prodhtml/scripts/validate_scene.py \
-  --renderer canvas2d path/to/scene.html
-
-# Preview with a local server, from the directory containing your output
-python3 -m http.server 8765 --bind 127.0.0.1
-```
-
-Buka `http://localhost:8765/` dan arahkan ke file HTML yang dibuat. Uji **awal, tengah, dan akhir** animasi; periksa Console browser untuk kesalahan JavaScript, asset atau modul. HTTP `200` dan Python `PASS` **tidak membuktikan** bahwa scene berhasil dirender atau animasinya bagus. File statis tanpa animation loop juga mungkin tidak memenuhi validator yang memang ditujukan untuk scene bergerak.
-
-## Modular routing (v2.0.0 stable)
-
-Explicit engine > compatible existing project binding > default `scene-prodhtml`. Existing `/scene-production` HTML prompts still route to the original workflows. Explicit MP4 or external visual engines require verified capability; never substitute HTML. External `/execution`, `/buildcharacter` and VIDSOFT are not bundled or runtime-verified. Legacy HTML reference and validator paths are retained for backward compatibility; new work uses `scene-prodhtml`. The existing Modular Film duration policy is unchanged.
-
-## 📁 Struktur repository
+## Repository structure
 
 ```text
 .github/skills/
-├── vskills/SKILL.md                 # Main TSA orchestration skill
-├── scene-production/              # Universal contract + legacy paths
-│   ├── SKILL.md
-│   └── references/engine-integration.md
-├── scene-prodhtml/                 # Canonical HTML backend
-│   ├── SKILL.md
-│   ├── references/
-│   └── scripts/validate_scene.py
-├── vidmindi/SKILL.md
-├── vidps2/SKILL.md
-├── vidpixel/SKILL.md
-├── vidcomic/SKILL.md
-├── vidbrick/SKILL.md
-├── vidclay/SKILL.md
-├── vidpaper/SKILL.md
-├── vidlowpoly/SKILL.md
-└── vidriso/SKILL.md
+├── vskills/
+├── scene-production/          # Universal operation guidance and routing
+├── scene-prodhtml/             # Bundled HTML implementation backend
+└── vid*/                       # Nine optional visual styles
 
-tests/fixtures/                      # Optional examples/regression fixtures
+tests/
+├── check_release.py            # Static release and validator checks
+└── fixtures/                   # 12 canonical HTML fixture pages
+
+docs/media/                     # Actual fixture screenshots and screenshot GIF
+CHANGELOG.md
+INSTALL.md
+MIGRATION.md
 README.md
+RELEASE_MANIFEST.json           # Release metadata and protected-file digests
+tsavskill_release_validation.json
 ```
 
-Fixture bukan input wajib. Saat memasang skills ke proyek lain, cukup salin `.github/skills/` beserta dependensinya. Beberapa contoh Three.js memuat library dari CDN; browser mungkin memerlukan akses internet.
+## Validation and limitations
 
-## 🩺 Troubleshooting
+Run the repository's static release checker from its root:
 
-| Masalah | Langkah yang perlu dicek |
-|---|---|
-| Tidak muncul di `/skills list` | Jalankan `/skills reload`, pastikan CLI berjalan dari root proyek yang benar dan file berada di `.github/skills/<name>/SKILL.md`. |
-| Hanya 9 skills muncul | Periksa apakah `vskills`, `scene-production` dan `scene-prodhtml` ikut dipasang; total paket adalah **12 project skills**. |
-| `/vidlowpoly` tidak dikenali sebagai perintah | Gunakan prompt `Use the /vidlowpoly skill ...`; jangan menganggap alias sebagai shell command. |
-| Agent tidak mengikuti style | Sebutkan nama skill secara eksplisit dan pastikan `SKILL.md` tersedia serta skill aktif. |
-| Browser blank / WebGL gagal | Periksa Console, jalankan local HTTP server, verifikasi import Three.js, path asset dan modul. |
-| Validator Python PASS, animasi buruk | Lakukan penilaian visual manual. Validator struktural tidak menilai kualitas estetika atau kontinuitas gerak. |
-| Output hanya deskripsi, bukan HTML | Minta agent membuat file HTML nyata dan melaporkan path yang terverifikasi; jangan terima klaim file dibuat tanpa bukti. |
-| Instalasi menimpa skill lain | Review konflik; jangan menjalankan overwrite otomatis terhadap proyek pengguna. |
+```bash
+python tests/check_release.py
+```
 
-## 📚 Referensi resmi GitHub Copilot CLI
+It checks the 12 skill directories, required backend references, both static validator CLIs against all 12 fixture pages (24 structural checks), and negative CLI parity. **It does not prove** native agent discovery, automatic routing, arbitrary-scene reliability, visual acceptance, motion quality, external-engine availability, or video export.
 
-- [Adding agent skills for GitHub Copilot CLI](https://docs.github.com/en/copilot)
-- [GitHub Copilot CLI commands (`/skills`)](https://docs.github.com/en/copilot)
-- [GitHub CLI `gh skill install` (preview)](https://cli.github.com/manual/gh_skill_install)
+The gallery captures were made from the nine primary fixture pages over `http://127.0.0.1:8765/` using Chrome headless with SwiftShader for WebGL. The screenshots and GIF are real fixture-derived media, but are representative still frames; they are not a complete motion or production acceptance run. The three additional fixture pages are listed above and served successfully during this README update.
 
-## Installation and qualification
+Three.js fixture pages may load Three.js from a CDN and therefore need network access. Browser availability, WebGL support, host discovery behavior, and external engine integration depend on the target environment. The supplied acceptance record attributes prior acceptance to its owner; it is not a new independent production qualification. No license was supplied or selected.
 
-This repository contains the canonical v2.0.0 stable package. See [installation](INSTALL.md), [release manifest](RELEASE_MANIFEST.json), and [migration record](MIGRATION.md). Skill discovery is host-specific; verify it in the target agent environment.
+## Documentation
 
-## 📌 Project status and release notes
-
-- **Main skill:** `vskills` — instruction-based production guidance and capability selection.
-- **Operational child:** `scene-production` — universal scene implementation guidance.
-- **Default backend:** `scene-prodhtml` — HTML / Three.js / Canvas 2D.
-- **Visual children:** nine optional styles, accepted on their development fixtures. New scenes still require validation.
-- **Not packaged as separately verified standalone capabilities:** automatic image-to-3D character generation, video source breakdown, full multi-scene film assembly, MP4 encoding/export, or automated visual approval. The character workflows above are guided production requests and must be individually validated.
-- **License:** no license was present in the supplied snapshot. Repository ownership and reuse permissions should be clarified before an open-source release.
+- [Installation and rollback](INSTALL.md)
+- [Migration provenance and source-preservation evidence](MIGRATION.md)
+- [Release history](CHANGELOG.md)
+- [Release manifest and integrity digests](RELEASE_MANIFEST.json)
+- [Recorded release validation](tsavskill_release_validation.json)
+- [Static release checker](tests/check_release.py)
+- [Main orchestration skill](.github/skills/vskills/SKILL.md)
+- [Scene-production skill](.github/skills/scene-production/SKILL.md)
+- [Engine-routing contract](.github/skills/scene-production/references/engine-integration.md)
+- [HTML backend skill](.github/skills/scene-prodhtml/SKILL.md)
 
 ---
 
 <div align="center">
 
-**TSA VSkills — your scene, your characters, your direction.**
+**Your scene. Your source. Your direction.**
 
-*Pick a production operation. Add a visual style if you want one. Verify the result in the selected runtime.*
+*Choose the production capability, add a compatible style if desired, and validate the actual result.*
 
 </div>
