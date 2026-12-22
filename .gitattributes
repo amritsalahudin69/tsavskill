@@ -1,5 +1,6 @@
 /.gitattributes text eol=lf
-/.gitignore text eol=lf
+# Release-manifest payloads contain mixed EOLs; preserve their recorded bytes.
+/.gitignore -text
 /README.md text eol=lf
 /INSTALL.md text eol=lf
 /CHANGELOG.md text eol=lf
@@ -7,5 +8,5 @@
 /RELEASE_MANIFEST.json text eol=lf
 /tsavskill_release_validation.json text eol=lf
 /tests/check_release.py text eol=lf
-/.github/skills/** text eol=lf
-/tests/fixtures/** text eol=lf
+/.github/skills/** -text
+/tests/fixtures/** -text

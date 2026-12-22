@@ -61,7 +61,7 @@
     ]
   },
   "files": {
-    ".gitattributes": "638a22e03069e7d3ef12f417945e896205cae25c1e012d9ee3eed34bb1263b33",
+    ".gitattributes": "834345903404daa41994d2c9d9733a6a6d521d7e6cdb36733dd5e20b44d0ec51",
     ".github/skills/scene-prodhtml/references/html-canvas2d-workflow.md": "c1069258cbf277bf337d5446e639c1e85dc018109ca98695b9e824213e0ef158",
     ".github/skills/scene-prodhtml/references/html-threejs-workflow.md": "6d654837542f16216f13bc311010fb5bffa6b452cd30f80445109c5364446907",
     ".github/skills/scene-prodhtml/scripts/validate_scene.py": "d85324b2da258b80fbe433b6c21d7cf92e2a7bb28b8aa952e2a96d38fc6f0a9d",
