@@ -1,185 +1,17 @@
 {
-  "skill_count": 12,
-  "fixture_checks": [
-    {
-      "path": "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidbrick-construction-yard/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidbrick-construction-yard/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidclay-garden-delivery/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidclay-garden-delivery/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidcomic-city-delivery/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidcomic-city-delivery/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidlowpoly-mountain-cablecar/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidlowpoly-mountain-cablecar/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidmindi-lunar-outpost/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidmindi-lunar-outpost/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidmindi-miniature-railway/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidmindi-miniature-railway/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidpaper-forest-crossing/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidpaper-forest-crossing/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidpixel-river-crossing/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidpixel-river-crossing/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidps2-retro-garage/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidps2-retro-garage/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidriso-lighthouse-signal/index.html",
-      "backend": "scene-production",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    },
-    {
-      "path": "tests/fixtures/vidriso-lighthouse-signal/index.html",
-      "backend": "scene-prodhtml",
-      "returncode": 0,
-      "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n",
-      "stderr": ""
-    }
-  ],
-  "negative_cli_parity": "PASS",
-  "native_discovery": "NOT_TESTED",
-  "routing": "NOT_TESTED",
-  "browser_runtime": "NOT_TESTED",
-  "status": "M5.4 candidate; static only",
-  "previous_candidate_evidence": {
-    "status": "M2-M4 candidate; M5 static only",
-    "skills": [
-      "scene-prodhtml",
+  "version": "2.1.0",
+  "release_status": "STABLE",
+  "release_artifact": "TSAVSkill_Modular_v2.1.0.zip",
+  "rollback_point": {
+    "ref": "release/v2.0.0",
+    "commit": "248edd67cc163c39376985ec74e02610976f63f1"
+  },
+  "scope": {
+    "canonical_skills": 12,
+    "canonical_skill_names": [
+      "vskills",
       "scene-production",
+      "scene-prodhtml",
       "vidbrick",
       "vidclay",
       "vidcomic",
@@ -188,188 +20,64 @@
       "vidpaper",
       "vidpixel",
       "vidps2",
-      "vidriso",
-      "vskills"
+      "vidriso"
     ],
-    "fixture_checks": [
+    "visual_styles": 9,
+    "canonical_fixtures": 12,
+    "production_core_components": 5
+  },
+  "acceptance": {
+    "peo_04_through_peo_09a": "ACCEPTED",
+    "peo_08b_initial_production_and_incremental_update": "USER_ACCEPTED",
+    "vehicle_wheel_orientation": "ACCEPTED_VISUAL_LIMITATION",
+    "peo_08a_motion": "NOT_TESTED",
+    "external_engine_interoperability": "NOT_CERTIFIED",
+    "token_or_time_savings": "NOT_CERTIFIED"
+  },
+  "baseline_reconciliation": {
+    "result": "PASS_LINE_ENDING_ONLY",
+    "trusted_source": {
+      "ref": "release/v2.0.0",
+      "commit": "248edd67cc163c39376985ec74e02610976f63f1"
+    },
+    "mismatches": [
       {
-        "path": "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
+        "path": ".github/skills/scene-prodhtml/references/html-canvas2d-workflow.md",
+        "legacy_crlf_sha256": "e4d5b405c6c3d8ab2bdd1b01952c5ed169a70fc5f7338c36179d89fa7023222a",
+        "trusted_lf_sha256": "c1069258cbf277bf337d5446e639c1e85dc018109ca98695b9e824213e0ef158",
+        "classification": "line-ending conversion; normalized content identical"
       },
       {
-        "path": "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidbrick-construction-yard/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidbrick-construction-yard/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidclay-garden-delivery/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidclay-garden-delivery/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidcomic-city-delivery/index.html",
-        "backend": "scene-production",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidcomic-city-delivery/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidlowpoly-mountain-cablecar/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidlowpoly-mountain-cablecar/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidmindi-lunar-outpost/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidmindi-lunar-outpost/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidmindi-miniature-railway/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidmindi-miniature-railway/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidpaper-forest-crossing/index.html",
-        "backend": "scene-production",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidpaper-forest-crossing/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidpixel-river-crossing/index.html",
-        "backend": "scene-production",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidpixel-river-crossing/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidps2-retro-garage/index.html",
-        "backend": "scene-production",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidps2-retro-garage/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "threejs",
-        "returncode": 0,
-        "output": "PASS: Three.js scene construction\nPASS: camera construction\nPASS: WebGL renderer initialization\nPASS: render invocation\nPASS: animation-loop indicator\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidriso-lighthouse-signal/index.html",
-        "backend": "scene-production",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
-      },
-      {
-        "path": "tests/fixtures/vidriso-lighthouse-signal/index.html",
-        "backend": "scene-prodhtml",
-        "renderer": "canvas2d",
-        "returncode": 0,
-        "output": "PASS: Canvas element\nPASS: Canvas 2D context\nPASS: Canvas drawing operation\nPASS: Canvas animation-loop indicator\nPASS: Canvas backing dimensions for declared resize/scaling\nStatic structural checks only; browser runtime, visual appearance, and motion are not tested.\n"
+        "path": ".github/skills/scene-prodhtml/scripts/validate_scene.py",
+        "legacy_crlf_sha256": "9b0190054e45ec852269bab1757ab682d9710f1667b8684c162652ee662068ff",
+        "trusted_lf_sha256": "d85324b2da258b80fbe433b6c21d7cf92e2a7bb28b8aa952e2a96d38fc6f0a9d",
+        "classification": "line-ending conversion; normalized content identical"
       }
-    ],
-    "unchanged_style_and_fixture_files": 21,
-    "legacy_validator_identical": true,
-    "browser_runtime": "NOT_TESTED",
-    "agent_discovery": "NOT_TESTED",
-    "external_engine_integration": "NOT_TESTED",
-    "historical_release_validation": {
-      "source_archive": "/mnt/data/tsavskill(4).tar",
-      "package_archive": "/mnt/data/tsavskill_release_clean.tar.gz",
-      "skills": [
+    ]
+  },
+  "validation": {
+    "production_core_source_unittest": {
+      "result": "PASS",
+      "tests": 58,
+      "python": "3.14.4"
+    },
+    "production_core_package_unittest": {
+      "result": "PASS",
+      "tests": 58,
+      "python": "3.14.4"
+    },
+    "legacy_structural_checker": {
+      "result": "PASS",
+      "fixture_backend_checks": 24,
+      "negative_cli_parity": "PASS",
+      "command": "python tests/check_release.py"
+    },
+    "native_project_discovery": {
+      "result": "PASS",
+      "host": "Copilot CLI 1.0.129",
+      "project_skill_count": 12,
+      "project_skill_names": [
+        "scene-prodhtml",
         "scene-production",
         "vidbrick",
         "vidclay",
@@ -382,123 +90,37 @@
         "vidriso",
         "vskills"
       ],
-      "fixture_validation": [
-        [
-          "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidbrick-construction-yard/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidclay-garden-delivery/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidcomic-city-delivery/index.html",
-          "canvas2d",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidlowpoly-mountain-cablecar/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidmindi-lunar-outpost/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidmindi-miniature-railway/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidpaper-forest-crossing/index.html",
-          "canvas2d",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidpixel-river-crossing/index.html",
-          "canvas2d",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidps2-retro-garage/index.html",
-          "threejs",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ],
-        [
-          "tests/fixtures/vidriso-lighthouse-signal/index.html",
-          "canvas2d",
-          0,
-          "Static structural checks only; browser runtime, visual appearance, and motion are not tested."
-        ]
-      ],
-      "selected_files": [
-        ".github/skills/scene-production/SKILL.md",
-        ".github/skills/scene-production/references/html-canvas2d-workflow.md",
-        ".github/skills/scene-production/references/html-threejs-workflow.md",
-        ".github/skills/scene-production/scripts/validate_scene.py",
-        ".github/skills/vidbrick/SKILL.md",
-        ".github/skills/vidclay/SKILL.md",
-        ".github/skills/vidcomic/SKILL.md",
-        ".github/skills/vidlowpoly/SKILL.md",
-        ".github/skills/vidmindi/SKILL.md",
-        ".github/skills/vidpaper/SKILL.md",
-        ".github/skills/vidpixel/SKILL.md",
-        ".github/skills/vidps2/SKILL.md",
-        ".github/skills/vidriso/SKILL.md",
-        ".github/skills/vskills/SKILL.md",
-        ".gitignore",
-        "README.md",
-        "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html",
-        "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html",
-        "tests/fixtures/vidbrick-construction-yard/index.html",
-        "tests/fixtures/vidclay-garden-delivery/index.html",
-        "tests/fixtures/vidcomic-city-delivery/index.html",
-        "tests/fixtures/vidlowpoly-mountain-cablecar/index.html",
-        "tests/fixtures/vidmindi-lunar-outpost/index.html",
-        "tests/fixtures/vidmindi-miniature-railway/index.html",
-        "tests/fixtures/vidpaper-forest-crossing/index.html",
-        "tests/fixtures/vidpixel-river-crossing/index.html",
-        "tests/fixtures/vidps2-retro-garage/index.html",
-        "tests/fixtures/vidriso-lighthouse-signal/index.html"
-      ],
-      "excluded_categories": [
-        ".git/",
-        "raw prompt recipes and duplicate TSA source-protocol trees",
-        "development ledgers and design documents",
-        "retired Retro Anime and archived skill",
-        "historical screenshots"
-      ],
-      "notes": [
-        "No browser run or AI agent CLI discovery was performed in this environment.",
-        "Validator is static-only.",
-        "The broad parent skill and two renderer workflows are retained.",
-        "License selection remains a publication decision."
+      "ambient_warnings": [
+        "Malformed frontmatter in two unrelated globally installed skills (duplicate user and agent paths)",
+        "Missing unrelated VIDSOFT path configured in host environment"
       ]
-    }
-  }
+    },
+    "candidate_to_release_core_integrity": {
+      "result": "PASS",
+      "python_files_compared": 10,
+      "mismatches": 0
+    },
+    "stable_baseline_preservation": {
+      "result": "PASS",
+      "baseline_tracked_skill_and_fixture_files": 31,
+      "byte_identical_files": 30,
+      "intentional_scene_production_entrypoint_change": 1,
+      "fixture_count": 12
+    },
+    "readme_relative_links": {
+      "result": "PASS",
+      "checked": 41,
+      "missing": 0
+    },
+    "project_state_or_production_scene_included": "NO",
+    "external_engine_interoperability": "NOT_TESTED",
+    "full_production_render": "NOT_PERFORMED"
+  },
+  "limitations": [
+    "PEO-08A Motion remains NOT_TESTED.",
+    "Vehicle-wheel orientation is an accepted visual limitation.",
+    "External engine interoperability and token/time savings are not certified.",
+    "License remains unresolved in the supplied baseline."
+  ],
+  "license": "UNRESOLVED (no license was established in the supplied v2.0.0 baseline)"
 }

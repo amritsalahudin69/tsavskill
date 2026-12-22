@@ -1,56 +1,87 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "STABLE",
-  "baseline_sha256": "4fb478680fcc5288943aa5539f3df4ab952545cd48c3e4da9b176162bc40bbd3",
-  "parent_candidate_sha256": "010c46042a53d11aeb7d65a294d910416ef33bc18d91e05e61e6264221c27324",
-  "release_artifact": "TSAVSkill_Modular_v2.0.0.zip",
+  "release_artifact": "TSAVSkill_Modular_v2.1.0.zip",
+  "rollback_point": {
+    "ref": "release/v2.0.0",
+    "commit": "248edd67cc163c39376985ec74e02610976f63f1"
+  },
   "changelog": "CHANGELOG.md",
   "migration": "MIGRATION.md",
+  "acceptance_record": "tsavskill_release_validation.json",
   "acceptance_baseline": {
-    "agy_independent_execution": "ACCEPTED",
-    "copilot_independent_execution": "ACCEPTED",
-    "user_production_acceptance": "ACCEPTED",
-    "cross_platform_encoding": "PASS",
     "skills": 12,
     "visual_styles": 9,
     "canonical_fixtures": 12,
-    "structural_checks": 24,
-    "provenance": "Owner-provided prior acceptance; production tests not repeated during migration."
+    "production_core_components": 5,
+    "core_tests": 58,
+    "legacy_structural_checks": 24,
+    "peo_08b": "USER_ACCEPTED",
+    "peo_08a_motion": "NOT_TESTED"
   },
-  "protected_files_verified": 21,
+  "baseline_reconciliation": {
+    "result": "PASS_LINE_ENDING_ONLY",
+    "trusted_source": {
+      "ref": "release/v2.0.0",
+      "commit": "248edd67cc163c39376985ec74e02610976f63f1"
+    },
+    "mismatches": [
+      {
+        "path": ".github/skills/scene-prodhtml/references/html-canvas2d-workflow.md",
+        "legacy_crlf_sha256": "e4d5b405c6c3d8ab2bdd1b01952c5ed169a70fc5f7338c36179d89fa7023222a",
+        "trusted_lf_sha256": "c1069258cbf277bf337d5446e639c1e85dc018109ca98695b9e824213e0ef158",
+        "classification": "line-ending conversion; normalized content identical"
+      },
+      {
+        "path": ".github/skills/scene-prodhtml/scripts/validate_scene.py",
+        "legacy_crlf_sha256": "9b0190054e45ec852269bab1757ab682d9710f1667b8684c162652ee662068ff",
+        "trusted_lf_sha256": "d85324b2da258b80fbe433b6c21d7cf92e2a7bb28b8aa952e2a96d38fc6f0a9d",
+        "classification": "line-ending conversion; normalized content identical"
+      }
+    ]
+  },
+  "protected_files_verified": 30,
   "static_fixture_pass": 24,
-  "encoding_validation": {
-    "windows": {
-      "host": "Windows PowerShell 5.1",
-      "python": "3.14.4",
-      "default_encoding": "cp1252",
-      "command": "python tests/check_release.py",
-      "result": "PASS"
-    },
-    "wsl": {
-      "host": "WSL Ubuntu 24.04",
-      "python": "3.12.3",
-      "default_encoding": "UTF-8",
-      "command": "python3 tests/check_release.py",
-      "result": "PASS"
-    },
-    "utf8_override_used": false
-  },
-  "native_discovery": "NOT_TESTED",
-  "routing": "NOT_TESTED",
-  "runtime_visual": "NOT_TESTED",
+  "native_discovery": "PASS (12 project skills; Copilot CLI 1.0.129)",
+  "routing": "EXTERNAL INTEROPERABILITY NOT CERTIFIED",
+  "runtime_visual": "NO RELEASE RENDER; PEO-08B ACCEPTED; PEO-08A MOTION NOT_TESTED",
   "license": "UNRESOLVED (no license in supplied baseline)",
   "modular_film_policy": "unchanged 15 minutes",
+  "integrity": {
+    "algorithm": "SHA-256",
+    "inventory_excludes_self": true,
+    "file_count": 60,
+    "excluded_paths": [
+      "RELEASE_MANIFEST.json",
+      ".tsa/",
+      "__pycache__/",
+      "node_modules/",
+      "candidate/",
+      "staging/"
+    ]
+  },
   "files": {
-    ".github/skills/scene-prodhtml/SKILL.md": "af67314ba76001051b09f0417660676484051dad77a9f5e43a833261b042d0f7",
-    ".github/skills/scene-prodhtml/references/html-canvas2d-workflow.md": "e4d5b405c6c3d8ab2bdd1b01952c5ed169a70fc5f7338c36179d89fa7023222a",
+    ".gitattributes": "638a22e03069e7d3ef12f417945e896205cae25c1e012d9ee3eed34bb1263b33",
+    ".github/skills/scene-prodhtml/references/html-canvas2d-workflow.md": "c1069258cbf277bf337d5446e639c1e85dc018109ca98695b9e824213e0ef158",
     ".github/skills/scene-prodhtml/references/html-threejs-workflow.md": "6d654837542f16216f13bc311010fb5bffa6b452cd30f80445109c5364446907",
-    ".github/skills/scene-prodhtml/scripts/validate_scene.py": "9b0190054e45ec852269bab1757ab682d9710f1667b8684c162652ee662068ff",
-    ".github/skills/scene-production/SKILL.md": "28052cb2c627dd641b636bdbab1f22a3e15fb60f7971da8155f03e6a872839af",
+    ".github/skills/scene-prodhtml/scripts/validate_scene.py": "d85324b2da258b80fbe433b6c21d7cf92e2a7bb28b8aa952e2a96d38fc6f0a9d",
+    ".github/skills/scene-prodhtml/SKILL.md": "af67314ba76001051b09f0417660676484051dad77a9f5e43a833261b042d0f7",
+    ".github/skills/scene-production/production_core/__init__.py": "bc67586da48a4cef3f8295bb1df271078185e6fe2b5bdbd08f2b5af65f5ac0ad",
+    ".github/skills/scene-production/production_core/cli.py": "7ad116d71850676f367dd23c1725866d8b341d824940e58871f90d23d16dad60",
+    ".github/skills/scene-production/production_core/models.py": "b74eedf4b854bb2d9a463783435120660806842e2fb7fcae0f970faf88fbe6f3",
+    ".github/skills/scene-production/production_core/resolver.py": "e17252bf2ba293eb3e1b16b54ad1c8148ca1b0704b18fa847cbab0016499a212",
+    ".github/skills/scene-production/production_core/state.py": "8a271051a3c7fda98eb816b4c273882d9c8017fcdb29d7ed5e80f13740af6854",
+    ".github/skills/scene-production/production_core/tests/test_models.py": "dae073f54d6b9e1025831f2048de9f240602057f249c17927cf576d82017cf0b",
+    ".github/skills/scene-production/production_core/tests/test_resolver.py": "d6bba153c0c7554313f5f59acdabeabbc360494be454f156242b90c1d94c1c39",
+    ".github/skills/scene-production/production_core/tests/test_state.py": "1781589feee0d48c2b9a7af24d230decf7a16c96dd7294d9888007e2eeb21819",
+    ".github/skills/scene-production/production_core/tests/test_validation.py": "501326876a4527b43b6b9f536d1beb629deec0958d0364669fd7c3155a1842e4",
+    ".github/skills/scene-production/production_core/validation.py": "0cc8c62e6086b122f32a1e80a9cbe396f39a0a6578c2f208db40a5cd25f880ea",
     ".github/skills/scene-production/references/engine-integration.md": "7ab5273152db9c2a972e6603f75b3b52e2b7a2501f9b21dc809e053f4ef1141a",
     ".github/skills/scene-production/references/html-canvas2d-workflow.md": "600be67f8f146baafe2e5da1f6f680e38535e0420756ccb19f1b38005894e9bb",
     ".github/skills/scene-production/references/html-threejs-workflow.md": "798c4253c8470f82f250ee23983296efc56cd97947d414223ab67c6dafaade90",
+    ".github/skills/scene-production/references/production-core-lifecycle.md": "d6823bfb0335fd8db5d6ff7c7c449a087037d71380fa129d0a95996c9e10b9fc",
     ".github/skills/scene-production/scripts/validate_scene.py": "bb46d5747b7d688d32a252500cd1e6da933e33eb6e27606ee7934d353f10bd51",
+    ".github/skills/scene-production/SKILL.md": "1a3661013c857770cea42438b70ec4135c1668b22bd5b068df152844a35dd442",
     ".github/skills/vidbrick/SKILL.md": "7317de7e6b365cfbfd8343f7a06a9594a038ed3b171dc22a22fdd698fd657703",
     ".github/skills/vidclay/SKILL.md": "36fe489f2fab1375267f0740cd0d6b2a1725faf6d482561f3970eee5e30e99e7",
     ".github/skills/vidcomic/SKILL.md": "e2b4ef1de5bd3dc78b23b2134014c8db87fbdf77c493d3ec6b3cb61bc075cdb3",
@@ -62,10 +93,21 @@
     ".github/skills/vidriso/SKILL.md": "c02ef1d427fa62ca239cbd74b5f773d5f639600102d770e3d81f11beccc92e43",
     ".github/skills/vskills/SKILL.md": "a7c0c8b571f5441eda44cbf8d37937af43e8d25e8f2e3e6050bfb43a0e767845",
     ".gitignore": "93f9dbb4c1be31af694a72a3bd7919b17548326f08a5779501af526c200adcea",
-    "INSTALL.md": "c91fd3aa88b76aba3f18615306f1b1d9965e045e9d0d4ab97bdc3bdcadf93581",
-    "README.md": "158c6e5446bb5cf043dea7b1988962a5dbc19130a36df760d83438b153ada3e4",
+    "CHANGELOG.md": "3858020a70b951a62c48364a72d4107fdd35b91fd74e97160a9734d244874c7c",
+    "docs/media/nine-styles-showcase.gif": "14a86b20c2c088c743c2a10e5b63fe35c16276847d98215f80bffb7a816e8aa2",
+    "docs/media/vidbrick-construction-yard.png": "19d4e39d926bd31658f66da23a6f171e3ac851f86ee92c298347e0cdc92ac81c",
+    "docs/media/vidclay-garden-delivery.png": "e183f67464f4d60bc558d114435ddabdcfad90a373028e5180ce6a82977ead81",
+    "docs/media/vidcomic-city-delivery.png": "9e7092491873aca853540c8066d55e0075a95835d43d9256f0bdb1e6abc584f5",
+    "docs/media/vidlowpoly-mountain-cablecar.png": "ba877d2f3cf20eba868ab80ac52507f53c58d668a6247eb0b60b0eb8d4a8e375",
+    "docs/media/vidmindi-lunar-outpost.png": "8d1c7a35dc07cea2f580cae5c167a2dafd622b4f4d190617ede8ec6106c47b63",
+    "docs/media/vidpaper-forest-crossing.png": "e6f3e95123c00de9ab60378022f00259211a3f36f07b2b4ab9d583ae6e06c49f",
+    "docs/media/vidpixel-river-crossing.png": "409ff6f381a9459c9af87e2daad9b1da3344014b04944b821e6ba8870ad40c4c",
+    "docs/media/vidps2-retro-garage.png": "5cc4b647b8d5b1de94700fe5306508d7e624dca7492689151a3fe9a50677f4cb",
+    "docs/media/vidriso-lighthouse-signal.png": "bd6d69d9b55602922393c14a901a1d03d85f3a199976cdd3e3b3ac574c4d246b",
+    "INSTALL.md": "db91ec5d2f41fc38790afaa41ff477062343688345b111dcae57817cae60708c",
+    "MIGRATION.md": "485bd85af64667a373afd2c3444b53edcd1a0683463812029d5f307669ec1238",
+    "README.md": "3e25ec4d70ede1f192c8ccf109e9f7b36ffcdb272510903e104a4b9fbd88e143",
     "tests/check_release.py": "3b790658f7a8a4982aa18279de50615fed0f6e973ebc1482072ffb89cb832c3d",
-    "CHANGELOG.md": "e30a69b5ab2d0d60388539a071ab527a3f6baaa8295d1119e356ceab0c984fac",
     "tests/fixtures/cross-style-mountain-bridge/miniature-diorama/index.html": "c69e2b5dae90292aa5196ef6b9c027d47aa82aab7ea87f1e4a0c65ce42ed0935",
     "tests/fixtures/cross-style-mountain-bridge/retro-ps2/index.html": "6bf4038bd0f9dbd5ee83f9ba4542eea39adfc42aa0d97e71f9e24ea13eceb477",
     "tests/fixtures/vidbrick-construction-yard/index.html": "89b5905dd511ec161a6a5a8c676ff2e1ffeb3d8134455cd10b48b7c0aa3a6b53",
@@ -78,8 +120,6 @@
     "tests/fixtures/vidpixel-river-crossing/index.html": "afbb6b5a078a4c0fcf59eef30448ec38c57f3fe2a3a1096b6b132eb76a57a284",
     "tests/fixtures/vidps2-retro-garage/index.html": "890bac5bbf8468b031e1548bd229911805f9eb76d2328be3f713fd3df0c731c1",
     "tests/fixtures/vidriso-lighthouse-signal/index.html": "8460ef56b30bdb5a2b4a0be915626912e0860863b141620434e5d3a6645e56ee",
-    "tsavskill_release_validation.json": "4cd471a2c4de102aae8e59269979cb082ab675b6e19246fa301d57ce616491d2",
-    "MIGRATION.md": "ff3f4187a6fd60aab8263e75ace7ced9ada25303a23947ad4979e78f2143a6ed",
-    ".gitattributes": "a9669a0e384496af196e34537559139742626556b8c4c9cd419287aa081bd97b"
+    "tsavskill_release_validation.json": "e7b1e12fff969ba4ac79d97c43da3979893d45a22c032d01b2363c5f89a1d516"
   }
 }

@@ -1,43 +1,55 @@
-# TSAVSkill Modular v2.0.0 Stable Migration
+# TSAVSkill Modular v2.1.0 Migration
 
-## Scope and source
+## Source and rollback
 
-- Target: official repository `amritsalahudin69/tsavskill`, branch `release/v2.0.0`.
-- Source: maintenance workspace `tsavskill-main`, release candidate `2.0.0-rc.2` (read-only).
-- Migration preserves the existing Git history and unrelated repository files. Source files were copied selectively; no files were deleted.
-- The `backup/pre-modular-v2` branch is the pre-migration rollback point.
+- Release source starts from the v2.0.0 Stable rollback branch at commit
+  `248edd67cc163c39376985ec74e02610976f63f1`.
+- The validated PEO-09A `scene-production` candidate and Production Core are
+  promoted into an isolated v2.1.0 release tree.
+- Rollback point remains v2.0.0 at the commit above. No Git commit, merge, or
+  push was made for this release artifact.
 
-## Migrated package
+## What changes
 
-- 12 project skills: `vskills`, `scene-production`, `scene-prodhtml`, and nine visual styles.
-- All 12 canonical fixture HTML files.
-- The v2.0.0-rc.2 release checker, universal engine-routing contract, modular HTML backend, and legacy scene-production references and validator.
-- Stable release metadata, this migration record, and targeted LF Git attributes so Windows checkout settings cannot rewrite manifest-protected bytes.
+- `scene-production` now provides an optional state-aware lifecycle using
+  project-local Manifest, Resource Registry, deterministic Operation Resolver,
+  Production State/resume, and Selective Validation Planner.
+- State lives in the user's project at `.tsa/tsavskill/`; it is not installed
+  globally and is not included in this release package.
+- Legacy projects without state metadata remain supported. Existing engine
+  routing, HTML backend, 12 canonical skill names, nine visual styles, and 12
+  canonical fixtures are retained.
+- Normal user prompts remain natural language. The Production Core CLI is an
+  optional operational interface; Python 3.10+ and standard library only.
 
-Skill source and fixture content are required to remain byte-identical to the accepted RC2 source. This document records migration provenance; it does not claim production artifacts were re-tested here.
+## v2.0.0 hash reconciliation
 
-## Acceptance provenance
+Two inherited v2.0.0 manifest hashes represented CRLF copies. The trusted
+`release/v2.0.0` source commit contains the same files with LF endings, and the
+RC2 release ZIP contains the CRLF copies whose SHA-256 values exactly match
+the old manifest. Normalizing either representation to LF yields byte-identical
+content. This is a line-ending conversion, not a substantive source change.
 
-The owner supplied the following acceptance baseline for this migration:
+The v2.1.0 manifest hashes the LF bytes selected from the trusted Git release
+source. No source files were edited to force a checksum match.
 
-- AGY independent execution: ACCEPTED.
-- Copilot independent execution: ACCEPTED.
-- Cross-platform encoding validation: PASS.
-- 12 skills, nine visual styles, 12 canonical fixtures, and 24 structural checks.
-- User acceptance of both agents' production results.
+| File | v2.0.0 CRLF manifest / RC2 SHA-256 | Trusted LF source SHA-256 |
+|---|---|---|
+| `.github/skills/scene-prodhtml/references/html-canvas2d-workflow.md` | `e4d5b405c6c3d8ab2bdd1b01952c5ed169a70fc5f7338c36179d89fa7023222a` | `c1069258cbf277bf337d5446e639c1e85dc018109ca98695b9e824213e0ef158` |
+| `.github/skills/scene-prodhtml/scripts/validate_scene.py` | `9b0190054e45ec852269bab1757ab682d9710f1667b8684c162652ee662068ff` | `d85324b2da258b80fbe433b6c21d7cf92e2a7bb28b8aa952e2a96d38fc6f0a9d` |
 
-These are owner-provided prior acceptance results, not tests performed during this migration. This task does not repeat production testing.
+## Acceptance provenance and limitations
 
-## Migration validation
+- PEO-04 through PEO-09A were accepted for release hardening.
+- User accepted PEO-08B's initial production and incremental update. No
+  additional production rendering was required or performed.
+- The vehicle-wheel orientation remains an accepted visual limitation.
+- PEO-08A Motion remains `NOT_TESTED`.
+- External engine interoperability and token/time savings are not certified.
+- The PEO-08B evidence metadata was replayed against an isolated copy; evidence
+  was not recreated, altered, or treated as new production testing.
+- No license was selected; the v2.0.0 licensing limitation remains.
 
-- `python tests/check_release.py` (Windows default encoding, no UTF-8 override): PASS; 12 skills, 24/24 fixture/backend structural checks, and negative CLI parity PASS.
-- Release manifest: PASS; all 39 listed file digests match.
-- RC2 source integrity: PASS; all 19 skill files and 12 canonical fixture files are byte-identical to the read-only source.
-- Git line-ending attributes: LF is pinned for release-manifest-protected paths; Git's global `core.autocrlf=true` will not convert these files during checkout.
-- `git diff --check`: PASS.
-
-The static checker reports native discovery, routing, and browser runtime as `NOT_TESTED`. Those are not inferred from file presence. Production acceptance is the owner-provided baseline above; no production test was repeated for this migration.
-
-## Release status
-
-Version `2.0.0`, status `STABLE`. The source package reports that no license was supplied; this migration does not choose or add a license.
+The separate PEO-09A hardening report remains in the maintenance workspace;
+the release acceptance record preserves its validated results without adding
+maintenance-only reports to the end-user archive.

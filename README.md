@@ -10,7 +10,7 @@ Bring your own visual direction, character sources, assets and engine — or use
 
 [Scene Production](#scene-production) · [Quick start](#quick-start) · [Architecture](#modular-architecture) · [Installation](#installation) · [Style references](#optional-visual-style-showcase) · [Validation](#validation-and-limitations)
 
-![Release](https://img.shields.io/badge/release-2.0.0-blue)
+![Release](https://img.shields.io/badge/release-2.1.0-blue)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 ![Skills](https://img.shields.io/badge/canonical%20skills-12-6f42c1)
 ![Architecture](https://img.shields.io/badge/architecture-renderer--independent-ff8c42)
@@ -35,12 +35,12 @@ A scene does not require any of the nine visual-style skills. It can follow the 
 
 ### What is TSAVSkill?
 
-TSAVSkill Modular v2.0.0 Stable contains 12 portable agent-skill instruction packages organized around scene production. The roles are deliberately distinct:
+TSAVSkill Modular v2.1.0 Stable contains 12 portable agent-skill instruction packages organized around scene production, plus an optional state-aware production core. The roles are deliberately distinct:
 
 | Layer | Role |
 |---|---|
 | [vskills](.github/skills/vskills/SKILL.md) | Parent orchestration guidance: choose production mode, operation and optional style. |
-| **[scene-production](.github/skills/scene-production/SKILL.md)** | Central scene implementation workflow, renderer-independent runtime integration and delivery validation. |
+| **[scene-production](.github/skills/scene-production/SKILL.md)** | Central scene implementation workflow, renderer-independent runtime integration, optional project-local reuse/resume state, and delivery validation. |
 | [scene-prodhtml](.github/skills/scene-prodhtml/SKILL.md) | Bundled reference implementation workflow and default backend guidance for suitable browser scenes (Three.js or Canvas 2D). It works without a style skill. |
 | External engine | Explicitly selected or existing compatible implementation, verified against the required capabilities. |
 | Nine visual-style references | Optional presentation instructions; not mandatory dependencies or engines. |
@@ -54,7 +54,8 @@ flowchart TD
     U[Approved Story Bible / Scene Brief] --> P[scene-production]
     V[vskills: parent guidance] -. selects operation .-> P
     S[Optional style references] -. presentation only .-> P
-    P --> R{Engine routing}
+    P --> C[Optional project-local Production Core]
+    C --> R{Engine routing}
     R -->|Explicit compatible choice or existing binding| X[External visual engine]
     R -->|Suitable unbound browser work| H[scene-prodhtml]
     X --> I[Native scene implementation]
@@ -64,6 +65,16 @@ flowchart TD
 ~~~
 
 Engine selection follows **explicit user choice → compatible existing project binding → suitable HTML default for unbound roles**. An incompatible or unavailable required engine is a blocker, not permission to silently switch engines. A visual style never binds a renderer by itself.
+
+### State-aware production core
+
+The optional Production Core lets `scene-production` inspect project-local metadata before deciding whether to reuse, update, create, or block scene work. It consists of a Production Manifest, Resource Registry, deterministic Operation Resolver, Production State/resume, and Selective Validation Planner. Native scenes remain owned by their backend; the core does not render or modify scenes.
+
+The core stores metadata in the **user's project** at `.tsa/tsavskill/`. It is not installed globally and no project state is included in this release archive. Projects without this metadata remain usable through the legacy workflows. The core uses Python 3.10+ and the standard library only; Python is optional for ordinary skill-guided scene production.
+
+**Everyday use stays simple:** describe the scene and ask for `scene-production` in a normal prompt. Agents use the core internally when a project already has explicit state; users do not need to hand-author JSON or invoke the CLI for routine scene work. `READY` means the planner found matching evidence for applicable gates; it does not perform a new test or certify an external engine.
+
+See [the lifecycle reference](.github/skills/scene-production/references/production-core-lifecycle.md) for internal decisions and the optional CLI.
 
 ## Installation
 
@@ -141,7 +152,7 @@ Confirm all 12 names listed above. `/skills` support and automatic project-skill
 2. Verify that the target agent discovers the installed skills.
 3. Describe the scene, subject, action, camera, duration, output, and constraints in an ordinary agent prompt.
 4. Name `scene-production` for implementation; add zero or one compatible style skill only when wanted.
-5. Run the resulting artifact and report source, runtime, visual, motion, and delivery evidence separately.
+5. Run the resulting artifact and report source, runtime, visual, motion, and delivery evidence separately. Existing project-local Production Core state is inspected automatically when available; legacy projects do not need a manifest.
 
 Example prompt — no predefined style or renderer needs to be specified:
 
@@ -289,7 +300,9 @@ The two cross-style pages and the extra railway page are included in the reposit
 ```text
 .github/skills/
 ├── vskills/
-├── scene-production/          # Universal operation guidance and routing
+├── scene-production/          # Production authority, routing, optional state-aware core
+│   ├── production_core/        # Python stdlib CLI and its isolated regression tests
+│   └── references/
 ├── scene-prodhtml/             # Bundled HTML implementation backend
 └── vid*/                       # Nine optional visual styles
 
@@ -298,6 +311,7 @@ tests/
 └── fixtures/                   # 12 canonical HTML fixture pages
 
 docs/media/                     # Actual fixture screenshots and screenshot GIF
+.tsa/tsavskill/                 # Optional user-project state; never shipped in the release
 CHANGELOG.md
 INSTALL.md
 MIGRATION.md
@@ -316,9 +330,17 @@ python tests/check_release.py
 
 It checks the 12 skill directories, required backend references, both static validator CLIs against all 12 fixture pages (24 structural checks), and negative CLI parity. **It does not prove** native agent discovery, automatic routing, arbitrary-scene reliability, visual acceptance, motion quality, external-engine availability, or video export.
 
+Run the state-aware core regression suite from the extracted package with:
+
+```bash
+python -m unittest discover -s .github/skills/scene-production/production_core/tests -v
+```
+
+The release suite contains 58 isolated tests. Native project skill discovery was verified for the packaged release using Copilot CLI; discovery behavior remains host/version-specific and is not certified for every agent.
+
 The gallery captures were made from the nine primary fixture pages over `http://127.0.0.1:8765/` using Chrome headless with SwiftShader for WebGL. The screenshots and GIF are real fixture-derived media, but are representative still frames; they are not a complete motion or production acceptance run. The three additional fixture pages are listed above and served successfully during this README update.
 
-Three.js fixture pages may load Three.js from a CDN and therefore need network access. Browser availability, WebGL support, host discovery behavior, and external engine integration depend on the target environment. The supplied acceptance record attributes prior acceptance to its owner; it is not a new independent production qualification. No license was supplied or selected.
+Three.js fixture pages may load Three.js from a CDN and therefore need network access. Browser availability, WebGL support, host discovery behavior, and external engine integration depend on the target environment. PEO-08B initial production and incremental update were accepted by the user; no production rendering was repeated for this release. The accepted vehicle-wheel orientation remains a visual limitation. PEO-08A Motion remains `NOT_TESTED`; external engine interoperability and token/time savings are not certified. No license was supplied or selected.
 
 ## Documentation
 
@@ -329,6 +351,7 @@ Three.js fixture pages may load Three.js from a CDN and therefore need network a
 - [Recorded release validation](tsavskill_release_validation.json)
 - [Static release checker](tests/check_release.py)
 - [Scene-production — central capability](.github/skills/scene-production/SKILL.md)
+- [Production Core lifecycle](.github/skills/scene-production/references/production-core-lifecycle.md)
 - [Parent orchestration guidance](.github/skills/vskills/SKILL.md)
 - [Engine-routing contract](.github/skills/scene-production/references/engine-integration.md)
 - [HTML backend skill](.github/skills/scene-prodhtml/SKILL.md)

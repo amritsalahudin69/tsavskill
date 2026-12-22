@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 — 2026-12-22
+
+- Promotes the accepted state-aware Production Core into the stable `scene-production` skill: project-local Manifest and Resource Registry, deterministic Resolver, State/resume, and Selective Validation Planner.
+- Keeps all 12 canonical skills, nine optional visual styles, 12 fixtures, HTML backend, engine routing, and legacy projects without metadata.
+- Hardens validation readiness and evidence-backed `COMPLETE`; preserves the accepted PEO-08B initial production and incremental update without rerendering.
+- Documents the v2.0.0 inherited hash mismatches as CRLF-versus-LF conversion and records LF release hashes after byte-normalized content equivalence was verified.
+- External engine interoperability and token/time savings remain uncertified. PEO-08A Motion remains `NOT_TESTED`; accepted vehicle-wheel orientation remains a known visual limitation.
+
 ## 2.0.0 — 2026-12-18
 
 - Promoted the accepted v2.0.0-rc.2 modular package to the canonical stable release.
